@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import OrderForm from './OrderForm.astro';
+import OrderSummary from './OrderSummary.astro';
+import Footer from './Footer.astro';
+import Modals from './Modals.astro';
+import PawTrail from './PawTrail.astro';
+import { GOVERNORATES, PRICES, SITE } from '../data/site';
+import { getDictionary, type Lang } from '../i18n';
+import { getClientDesigns } from '../lib/images';
+import type { OrderConfig } from '../scripts/order';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = getDictionary(Astro.props.lang);
+const designs = await getClientDesigns();
+const isAr = t.lang === 'ar';
+
+// Everything the client script needs, serialized once into the page.
+const config: OrderConfig = {
+  lang: t.lang,
+  whatsappNumber: SITE.whatsappNumber,
+  currency: t.currency,
+  prices: PRICES,
+  governorates: GOVERNORATES.map((g) => ({ id: g.id, name: isAr ? g.ar : g.en, shipping: g.shipping })),
+  designs: designs.map((d) => ({
+    name: d.name,
+    title: isAr ? d.titleAr : d.titleEn,
+    desc: isAr ? d.descAr : d.descEn,
+    artwork: d.artwork,
+    colors: d.colors.map((c) => ({ hex: c.hex, name: isAr ? c.nameAr : c.nameEn, mockups: c.mockups })),
+  })),
+  text: {
+    products: { tshirt: t.products.tshirt.label, hoodie: t.products.hoodie.label },
+    summary: t.summary,
+    whatsapp: t.whatsapp,
+    validation: t.validation,
+    waError: t.waError,
+    previewHint: t.previewHint,
+    pawTrail: t.pawTrail,
+  },
+};
+
+---
+
+<BaseLayout t={t}>
+  <div class="container">
+    <Header t={t} />
+
+    <main class="hero-section">
+      <div>
+        <Hero t={t} />
+        <OrderForm t={t} designs={designs} />
+      </div>
+
+      <aside class="summary-col">
+        <OrderSummary t={t} />
+      </aside>
+    </main>
+
+    <Footer t={t} />
+  </div>
+
+  <!-- Phones: the summary sits below the form, so keep the total and the send button in reach. -->
+  <div class="mobile-order-bar" id="mobile-order-bar">
+    <div class="mobile-order-total">
+      <PawTrail t={t} compact />
+      <span class="label" id="bar-total-label">{t.summary.totalNoShipping}</span>
+      <span class="price" id="bar-total">—</span>
+    </div>
+    <button type="button" class="btn-whatsapp mobile-order-send" id="bar-send" data-send-order>{t.btnWaText}</button>
+  </div>
+
+  <Modals t={t} designs={designs} />
+
+  <script type="application/json" id="order-config" set:html={JSON.stringify(config).replace(/</g, "\\u003c")} />
+  <script>
+    import { initOrderPage } from '../scripts/order';
+    initOrderPage();
+  </script>
+</BaseLayout>

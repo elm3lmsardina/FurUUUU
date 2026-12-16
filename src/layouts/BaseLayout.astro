@@ -1,0 +1,144 @@
+---
+import { getImage } from 'astro:assets';
+import '@fontsource/cairo/400.css';
+import '@fontsource/cairo/600.css';
+import '@fontsource/cairo/800.css';
+import '@fontsource/playfair-display/700.css';
+import '../styles/global.css';
+
+import logo from '../assets/brand/logo.jpg';
+import ogSource from '../assets/designs/retro-tshirt-black.jpg';
+import { DESIGNS } from '../data/designs';
+import { CURRENCY, PRICES, SITE, whatsappLink, type ProductId } from '../data/site';
+import { homePath, LANGS, type Dictionary } from '../i18n';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+const site = Astro.site!;
+const abs = (path: string) => new URL(path, site).href;
+
+const canonical = abs(homePath(t.lang));
+
+const [favicon, appleIcon, ogImage, logoImage] = await Promise.all([
+  getImage({ src: logo, width: 48, height: 48, format: 'png' }),
+  getImage({ src: logo, width: 180, height: 180, format: 'png' }),
+  getImage({ src: ogSource, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 }),
+  getImage({ src: logo, width: 512, height: 512, format: 'png' }),
+]);
+
+// Product images for structured data: the first color mockup of every design.
+const productImages = await Promise.all(
+  (['tshirt', 'hoodie'] as ProductId[]).map(async (product) => ({
+    product,
+    images: await Promise.all(
+      DESIGNS.map(async (d) => abs((await getImage({ src: d.colors[0].mockups[product], width: 1000, format: 'jpg' })).src)),
+    ),
+  })),
+);
+
+const organization = {
+  '@type': 'Organization',
+  '@id': abs('/#organization'),
+  name: SITE.name,
+  url: abs('/'),
+  logo: abs(logoImage.src),
+  foundingDate: String(SITE.foundingYear),
+  sameAs: Object.values(SITE.social),
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: `+${SITE.whatsappNumber}`,
+    contactType: 'customer service',
+    url: whatsappLink(),
+    areaServed: 'EG',
+    availableLanguage: ['ar', 'en'],
+  },
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organization,
+    {
+      '@type': 'WebSite',
+      '@id': abs('/#website'),
+      name: SITE.name,
+      url: abs('/'),
+      inLanguage: LANGS,
+      publisher: { '@id': organization['@id'] },
+    },
+    ...productImages.map(({ product, images }) => ({
+      '@type': 'Product',
+      name: `${SITE.name} — ${t.products[product].label}`,
+      description: t.meta.description,
+      image: images,
+      brand: { '@type': 'Brand', name: SITE.name },
+      offers: {
+        '@type': 'Offer',
+        price: PRICES[product],
+        priceCurrency: CURRENCY,
+        availability: 'https://schema.org/MadeToOrder',
+        url: canonical,
+        seller: { '@id': organization['@id'] },
+        shippingDetails: {
+          '@type': 'OfferShippingDetails',
+          shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'EG' },
+          shippingRate: { '@type': 'MonetaryAmount', minValue: 100, maxValue: 120, currency: CURRENCY },
+          deliveryTime: {
+            '@type': 'ShippingDeliveryTime',
+            handlingTime: { '@type': 'QuantitativeValue', minValue: 4, maxValue: 7, unitCode: 'DAY' },
+          },
+        },
+      },
+    })),
+    {
+      '@type': 'FAQPage',
+      inLanguage: t.lang,
+      mainEntity: t.faq.items.map((item) => ({
+        '@type': 'Question',
+        name: item.heading,
+        acceptedAnswer: { '@type': 'Answer', text: item.body },
+      })),
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={t.lang} dir={t.dir}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <link rel="canonical" href={canonical} />
+    {LANGS.map((lang) => <link rel="alternate" hreflang={lang} href={abs(homePath(lang))} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(homePath('ar'))} />
+
+    <meta name="theme-color" content="#F6F2EA" />
+    <link rel="icon" type="image/png" href={favicon.src} sizes="48x48" />
+    <link rel="apple-touch-icon" href={appleIcon.src} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={abs(ogImage.src)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={t.ogLocale} />
+    {LANGS.filter((l) => l !== t.lang).map((l) => <meta property="og:locale:alternate" content={l === 'ar' ? 'ar_EG' : 'en_US'} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.meta.title} />
+    <meta name="twitter:description" content={t.meta.description} />
+    <meta name="twitter:image" content={abs(ogImage.src)} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

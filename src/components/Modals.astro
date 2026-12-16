@@ -1,0 +1,98 @@
+---
+import { SIZE_CHART } from '../data/site';
+import type { Dictionary } from '../i18n';
+import type { DesignClient } from '../lib/images';
+
+interface Props {
+  t: Dictionary;
+  designs: DesignClient[];
+}
+
+const { t, designs } = Astro.props;
+const isAr = t.lang === 'ar';
+const first = designs[0];
+const infoSections = [
+  { id: 'faq-modal', section: t.faq },
+  { id: 'about-modal', section: t.about },
+  { id: 'terms-modal', section: t.terms },
+];
+---
+
+<!-- Size chart -->
+<dialog class="modal-overlay" id="size-modal" aria-labelledby="size-modal-title">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="size-modal-title">{t.sizeChart.title}</h2>
+      <button type="button" class="close-modal" data-close-dialog aria-label={t.close}>✕</button>
+    </div>
+    <div class="chart-tabs" role="tablist">
+      <button type="button" role="tab" class="chart-tab active" data-chart-tab="tshirt" aria-selected="true">
+        {t.products.tshirt.option}
+      </button>
+      <button type="button" role="tab" class="chart-tab" data-chart-tab="hoodie" aria-selected="false">
+        {t.products.hoodie.option}
+      </button>
+    </div>
+    {
+      (['tshirt', 'hoodie'] as const).map((product) => (
+        <table class="size-table" data-chart={product} hidden={product !== 'tshirt'}>
+          <thead>
+            <tr>
+              <th>{t.sizeChart.size}</th>
+              <th>{t.sizeChart.chest}</th>
+              <th>{t.sizeChart.length}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SIZE_CHART[product].map((row) => (
+              <tr>
+                <td>
+                  <strong>{row.size}</strong>
+                </td>
+                <td>{isAr ? row.chest.replace('cm', 'سم') : row.chest}</td>
+                <td>{isAr ? row.length.replace('cm', 'سم') : row.length}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ))
+    }
+    <p class="chart-note">{t.sizeChart.note}</p>
+  </div>
+</dialog>
+
+<!-- Design lightbox -->
+<dialog class="modal-overlay" id="lightbox-modal" aria-labelledby="lightbox-title">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="lightbox-title">{isAr ? first.titleAr : first.titleEn}</h2>
+      <button type="button" class="close-modal" data-close-dialog aria-label={t.close}>✕</button>
+    </div>
+    <img id="lightbox-img" class="lightbox-img" src={first.artwork} alt="" width="1080" height="1080" loading="lazy" decoding="async" />
+    <p class="chart-note" id="lightbox-desc">{isAr ? first.descAr : first.descEn}</p>
+  </div>
+</dialog>
+
+<!-- FAQ / About / Terms: rendered as real HTML so search engines index them -->
+{
+  infoSections.map(({ id, section }) => (
+    <dialog class="modal-overlay" id={id} aria-labelledby={`${id}-title`}>
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 id={`${id}-title`}>{section.title}</h2>
+          <button type="button" class="close-modal" data-close-dialog aria-label={t.close}>
+            ✕
+          </button>
+        </div>
+        <div class="info-modal-body">
+          {section.items.map((item) => (
+            <>
+              <h3>{item.heading}</h3>
+              <p>{item.body}</p>
+            </>
+          ))}
+        </div>
+      </div>
+    </dialog>
+  ))
+}
