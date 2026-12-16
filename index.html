@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FurU | صمم تيشيرت أو هودي حيوانك الأليف</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #F6F2EA;
+            --white: #FFFFFF;
+            --dark-color: #1A1A1A;
+            --muted-text: #4A4A4A;
+            --terracotta: #D35D43;
+            --forest-green: #3D5A45;
+            --ochre: #DCA042;
+            --whatsapp-green: #25D366;
+            --missing-red: #C62828;
+        }
+
+        /* Global box sizing and typography reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--dark-color);
+            padding: 12px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1040px;
+            width: 100%;
+            background: var(--white);
+            border: 4px solid var(--dark-color);
+            border-radius: 24px;
+            padding: 36px;
+            box-shadow: 8px 8px 0px var(--dark-color);
+            margin: 16px auto;
+        }
+
+        /* Top Announcement Banner (All pets + 4-7 business days lead time) */
+        .announcement-strip {
+            background: var(--ochre);
+            color: var(--dark-color);
+            border: 3px solid var(--dark-color);
+            border-radius: 16px;
+            padding: 10px 16px;
+            margin-bottom: 22px;
+            box-shadow: 3px 3px 0px var(--dark-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 13.5px;
+            font-weight: 800;
+            line-height: 1.5;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px dashed var(--dark-color);
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-mark {
+            width: 52px;
+            height: 52px;
+            background-color: var(--bg-color);
+            border: 3px solid var(--dark-color);
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 2px 2px 0px var(--dark-color);
+            flex-shrink: 0;
+        }
+
+        .logo-mark img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: 30px;
+            letter-spacing: -0.5px;
+            color: var(--dark-color);
+            display: flex;
+            gap: 2px;
+            direction: ltr;
+        }
+
+        .logo-text span {
+            color: var(--forest-green);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .badge-est {
+            font-weight: 800;
+            font-size: 14px;
+            border: 3px solid var(--dark-color);
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: var(--white);
+            box-shadow: 2px 2px 0px var(--dark-color);
+            direction: ltr;
+        }
+
+        .lang-btn {
+            font-weight: 800;
+            font-size: 14px;
+            border: 3px solid var(--dark-color);
+            padding: 6px 16px;
+            border-radius: 20px;
+            background: var(--ochre);
+            color: var(--dark-color);
+            cursor: pointer;
+            box-shadow: 2px 2px 0px var(--dark-color);
+            transition: all 0.15s ease;
+        }
+
+        .lang-btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0px var(--dark-color);
+        }
+
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 36px;
+            align-items: stretch;
+        }
+
+        @media (max-width: 840px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .container {
+                padding: 20px;
+            }
+            .headline h2 {
+                font-size: 28px;
+            }
+        }
+
+        .headline h2 {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .headline p {
+            font-size: 16px;
+            color: var(--muted-text);
+            margin-bottom: 22px;
+            font-weight: 600;
+        }
+
+        .steps {
+            list-style: none;
+            margin-bottom: 24px;
+        }
+
+        .steps li {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .steps li span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--terracotta);
+            color: var(--white);
+            border-radius: 50%;
+            border: 3px solid var(--dark-color);
+            font-size: 14px;
+            font-weight: 800;
+            box-shadow: 2px 2px 0 var(--dark-color);
+            flex-shrink: 0;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label.section-title {
+            display: block;
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .size-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .size-header label.section-title {
+            margin-bottom: 0;
+        }
+
+        .size-chart-btn {
+            background: var(--bg-color);
+            border: 2px solid var(--dark-color);
+            border-radius: 10px;
+            padding: 4px 12px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 2px 2px 0px var(--dark-color);
+            transition: all 0.15s ease;
+        }
+
+        .size-chart-btn:hover {
+            background: var(--ochre);
+        }
+
+        .options-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-check {
+            display: none;
+        }
+
+        .btn-label {
+            flex: 1;
+            min-width: 130px;
+            text-align: center;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 800;
+            background: var(--white);
+            border: 3px solid var(--dark-color);
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.15s ease-in-out;
+            box-shadow: 3px 3px 0px var(--dark-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-label .price-pill {
+            font-size: 13px;
+            font-weight: 800;
+            background: var(--ochre);
+            color: var(--dark-color);
+            padding: 2px 10px;
+            border-radius: 8px;
+            border: 2px solid var(--dark-color);
+            direction: ltr;
+        }
+
+        .btn-check:checked + .btn-label {
+            background: var(--forest-green);
+            color: var(--white);
+            box-shadow: 1px 1px 0 var(--dark-color);
+            transform: translate(2px, 2px);
+        }
+
+        /* Pure Artwork Cards Grid */
+        .designs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 560px) {
+            .designs-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+            .design-card {
+                padding: 6px;
+                border-radius: 14px;
+            }
+            .art-frame {
+                aspect-ratio: 1 / 1.05;
+                margin-bottom: 6px;
+                border-radius: 9px;
+            }
+            .zoom-pill {
+                width: 24px;
+                height: 24px;
+                font-size: 11px;
+                top: 4px;
+                right: 4px;
+            }
+            .design-card .design-name {
+                font-size: 12px;
+            }
+            .design-card .design-sub {
+                font-size: 10px;
+                line-height: 1.2;
+            }
+        }
+
+        .design-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: var(--bg-color);
+            border: 3px solid var(--dark-color);
+            border-radius: 18px;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            box-shadow: 4px 4px 0px var(--dark-color);
+            text-align: center;
+            position: relative;
+        }
+
+        .design-card:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 5px 5px 0px var(--dark-color);
+        }
+
+        .art-frame {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #FBF9F5;
+            border: 2.5px solid var(--dark-color);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .art-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .zoom-pill {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            background: var(--white);
+            color: var(--dark-color);
+            border: 2px solid var(--dark-color);
+            border-radius: 8px;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            box-shadow: 1.5px 1.5px 0px var(--dark-color);
+            cursor: zoom-in;
+            z-index: 2;
+        }
+
+        .zoom-pill:hover {
+            background: var(--ochre);
+        }
+
+        .design-card .design-name {
+            font-size: 15px;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        .design-card .design-sub {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-top: 2px;
+            font-weight: 600;
+        }
+
+        .btn-check:checked + .design-card {
+            background: var(--forest-green);
+            color: var(--white);
+            box-shadow: 1px 1px 0 var(--dark-color);
+            transform: translate(2px, 2px);
+        }
+
+        /* Live Garment + Color Swatches Stage */
+        .design-preview-box {
+            background: var(--bg-color);
+            border: 3px solid var(--dark-color);
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: 5px 5px 0px var(--dark-color);
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .design-preview-meta {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .design-preview-badge {
+            background: var(--white);
+            border: 2.5px solid var(--dark-color);
+            border-radius: 12px;
+            padding: 4px 12px;
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: 2px 2px 0px var(--dark-color);
+        }
+
+        .garment-canvas-wrap {
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 1 / 1;
+            border: 3px solid var(--dark-color);
+            border-radius: 16px;
+            overflow: hidden;
+            background: #EFEAE0;
+            box-shadow: 3px 3px 0px var(--dark-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .garment-canvas-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: filter 0.2s ease;
+        }
+
+        .pet-name-overlay {
+            position: absolute;
+            bottom: 12px;
+            background: var(--ochre);
+            color: var(--dark-color);
+            border: 2.5px solid var(--dark-color);
+            border-radius: 10px;
+            padding: 3px 12px;
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: 2px 2px 0px var(--dark-color);
+            display: none;
+        }
+
+        .pet-name-overlay.visible {
+            display: inline-block;
+        }
+
+        .color-swatches-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .color-swatch-label {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--dark-color);
+        }
+
+        .swatch-circles {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .color-circle-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 3px solid var(--dark-color);
+            cursor: pointer;
+            box-shadow: 2px 2px 0px var(--dark-color);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .color-circle-btn:hover {
+            transform: scale(1.08);
+        }
+
+        .color-circle-btn.active {
+            transform: scale(1.14);
+            box-shadow: 0 0 0 3px var(--white), 0 0 0 6px var(--dark-color);
+        }
+
+        .text-input,
+        .select-input {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 16px;
+            font-weight: 700;
+            border: 3px solid var(--dark-color);
+            border-radius: 14px;
+            background: var(--bg-color);
+            color: var(--dark-color);
+            outline: none;
+            box-shadow: 2px 2px 0px var(--dark-color);
+            transition: background 0.15s ease;
+        }
+
+        .text-input:focus,
+        .select-input:focus {
+            background: var(--white);
+        }
+
+        .select-input {
+            cursor: pointer;
+        }
+
+        textarea.text-input {
+            resize: vertical;
+            min-height: 82px;
+        }
+
+        .sizes-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .size-label {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 15px;
+            border: 3px solid var(--dark-color);
+            border-radius: 12px;
+            cursor: pointer;
+            background: var(--white);
+            box-shadow: 2px 2px 0px var(--dark-color);
+            transition: all 0.15s ease;
+        }
+
+        .btn-check-size:checked + .size-label {
+            background: var(--terracotta);
+            color: var(--white);
+            box-shadow: 1px 1px 0 var(--dark-color);
+            transform: translate(1px, 1px);
+        }
+
+        .summary-col {
+            width: 100%;
+        }
+
+        /* Scrolls naturally on mobile; stays inside its column and glides smoothly with scroll on PC */
+        .summary-card {
+            background: var(--bg-color);
+            border: 3px solid var(--dark-color);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 5px 5px 0px var(--dark-color);
+        }
+
+        @media (min-width: 841px) {
+            .summary-card {
+                position: -webkit-sticky;
+                position: sticky;
+                top: 20px;
+            }
+        }
+
+        .summary-title {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .summary-row .label {
+            color: var(--muted-text);
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        /* Red when missing, dark black once filled */
+        .summary-row .val {
+            font-weight: 800;
+            color: var(--dark-color);
+            text-align: end;
+            word-break: break-word;
+            transition: color 0.15s ease;
+        }
+
+        .summary-row .val.is-missing {
+            color: var(--missing-red);
+        }
+
+        .summary-breakdown {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 2px dashed var(--dark-color);
+        }
+
+        .summary-total {
+            margin-top: 10px;
+            padding-top: 12px;
+            border-top: 2px solid var(--dark-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .summary-total .label {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--dark-color);
+        }
+
+        .summary-total .price-val {
+            font-size: 20px;
+            font-weight: 800;
+            background: var(--ochre);
+            color: var(--dark-color);
+            padding: 4px 12px;
+            border-radius: 10px;
+            border: 2px solid var(--dark-color);
+            direction: ltr;
+        }
+
+        .deposit-note {
+            font-size: 12px;
+            font-weight: 700;
+            text-align: end;
+            margin-top: 8px;
+            line-height: 1.4;
+            color: var(--forest-green);
+        }
+
+        .photo-notice {
+            margin-top: 16px;
+            background: var(--white);
+            border: 3px solid var(--dark-color);
+            border-radius: 14px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .photo-notice .icon {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .photo-notice h4 {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--terracotta);
+            margin-bottom: 4px;
+        }
+
+        .photo-notice p {
+            font-size: 12.5px;
+            color: #3A3A3A;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .btn-whatsapp {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            background: var(--whatsapp-green);
+            color: var(--dark-color);
+            border: 3px solid var(--dark-color);
+            border-radius: 18px;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px var(--dark-color);
+            text-decoration: none;
+            transition: all 0.15s ease-in-out;
+            margin-top: 18px;
+        }
+
+        .btn-whatsapp:active {
+            transform: translate(1px, 1px);
+            box-shadow: 2px 2px 0px var(--dark-color);
+        }
+
+        .btn-whatsapp svg {
+            fill: currentColor;
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        /* Modals */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(26, 26, 26, 0.78);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--white);
+            border: 4px solid var(--dark-color);
+            border-radius: 22px;
+            padding: 24px;
+            max-width: 540px;
+            width: 100%;
+            box-shadow: 8px 8px 0px var(--dark-color);
+            position: relative;
+        }
+
+        #lightbox-modal .modal-box {
+            max-width: 540px;
+            padding: 18px;
+        }
+
+        @media (max-width: 560px) {
+            #lightbox-modal {
+                padding: 10px;
+            }
+            #lightbox-modal .modal-box {
+                width: 95vw;
+                max-width: 95vw;
+                padding: 14px;
+            }
+            .lightbox-img {
+                max-height: 62vh;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 3px dashed var(--dark-color);
+        }
+
+        .modal-header h3 {
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .close-modal {
+            background: var(--terracotta);
+            color: var(--white);
+            border: 2px solid var(--dark-color);
+            border-radius: 10px;
+            width: 34px;
+            height: 34px;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .lightbox-img {
+            width: 100%;
+            max-height: 64vh;
+            object-fit: contain;
+            border-radius: 14px;
+            border: 3px solid var(--dark-color);
+            background: #FBF9F5;
+            padding: 8px;
+            display: block;
+        }
+
+        .chart-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .chart-tab {
+            flex: 1;
+            padding: 8px 6px;
+            font-weight: 800;
+            font-size: 13px;
+            border: 2px solid var(--dark-color);
+            border-radius: 10px;
+            background: var(--bg-color);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .chart-tab.active {
+            background: var(--forest-green);
+            color: var(--white);
+        }
+
+        .size-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .size-table th, .size-table td {
+            border: 2px solid var(--dark-color);
+            padding: 10px 8px;
+        }
+
+        .size-table th {
+            background: var(--ochre);
+            font-weight: 800;
+        }
+
+        .size-table tr:nth-child(even) td {
+            background: var(--bg-color);
+        }
+
+        .chart-note {
+            margin-top: 12px;
+            font-size: 12.5px;
+            color: var(--muted-text);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .info-modal-body {
+            max-height: 62vh;
+            overflow-y: auto;
+            padding-inline-end: 6px;
+            font-size: 14px;
+            line-height: 1.65;
+            color: #2B2B2B;
+        }
+
+        .info-modal-body h4 {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--forest-green);
+            margin-top: 12px;
+            margin-bottom: 4px;
+        }
+
+        .info-modal-body h4:first-child {
+            margin-top: 0;
+        }
+
+        .info-modal-body p {
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        footer {
+            margin-top: 32px;
+            padding-top: 22px;
+            border-top: 4px dashed var(--dark-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--dark-color);
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 640px;
+        }
+
+        .social-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 14px;
+            border: 3px solid var(--dark-color);
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 800;
+            text-decoration: none;
+            color: var(--dark-color);
+            background: var(--bg-color);
+            box-shadow: 3px 3px 0px var(--dark-color);
+            transition: all 0.15s ease;
+            direction: ltr;
+            white-space: nowrap;
+        }
+
+        .social-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px var(--dark-color);
+        }
+
+        .social-btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0px var(--dark-color);
+        }
+
+        .social-btn svg {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+        }
+
+        .social-btn.ig:hover { background: #FCE7F3; }
+        .social-btn.fb:hover { background: #DBEAFE; }
+        .social-btn.tt:hover { background: #E0F2FE; }
+        .social-btn.wa:hover { background: #DCFCE7; }
+
+        @media (max-width: 560px) {
+            .social-links {
+                gap: 6px;
+            }
+            .social-btn {
+                padding: 8px 6px;
+                gap: 4px;
+                font-size: 11px;
+                border-width: 2.5px;
+                border-radius: 11px;
+                box-shadow: 2px 2px 0px var(--dark-color);
+            }
+            .social-btn svg {
+                width: 14px;
+                height: 14px;
+            }
+        }
+
+        .footer-links-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-copy {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--muted-text);
+            direction: ltr;
+        }
+
+        .info-trigger {
+            background: var(--bg-color);
+            border: 2px solid var(--dark-color);
+            color: var(--dark-color);
+            font-size: 12.5px;
+            font-weight: 800;
+            border-radius: 10px;
+            cursor: pointer;
+            padding: 5px 12px;
+            box-shadow: 2px 2px 0px var(--dark-color);
+            transition: all 0.15s ease;
+        }
+
+        .info-trigger:hover {
+            background: var(--ochre);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Top Announcement Strip -->
+    <div class="announcement-strip" id="announcement-strip">
+        🐾 لجميع الحيوانات الأليفة (قطط، كلاب، طيور، أرانب وغيرها) • مدة التنفيذ والطباعة من 4 إلى 7 أيام عمل
+    </div>
+
+    <header>
+        <div class="logo">
+            <div class="logo-mark">
+                <img id="brand-logo-img" src="logo.jpg" alt="FurU Logo">
+            </div>
+            <div class="logo-text">Fur<span>U</span></div>
+        </div>
+        <div class="header-actions">
+            <div class="badge-est">EST. 2026 🐾</div>
+            <button class="lang-btn" id="lang-toggle" onclick="toggleLanguage()">English 🌐</button>
+        </div>
+    </header>
+
+    <div class="hero-section">
+        <div>
+            <div class="headline">
+                <h2 id="hero-title">حيوانك الأليف..<br>على لبسك المفضل.</h2>
+                <p id="hero-sub">صمم قطعة ملابسك في ثوانٍ وأكمل طلبك مباشرة على الواتساب!</p>
+            </div>
+
+            <ul class="steps">
+                <li><span>1</span> <div id="step-1">اختر القطعة واكتب اسم أليفك والتصميم والمقاس والمحافظة</div></li>
+                <li><span>2</span> <div id="step-2">اضغط على زر الإرسال للواتساب</div></li>
+                <li><span>3</span> <div id="step-3">ابعت صورة أليفك مباشرة في الشات! 📸</div></li>
+            </ul>
+
+            <!-- Step 1: Choose Apparel Type -->
+            <div class="form-group">
+                <label class="section-title" id="lbl-product">1. اختر نوع القطعة:</label>
+                <div class="options-group">
+                    <input type="radio" name="product_type" id="tshirt" value="tshirt" class="btn-check" checked onchange="handleSelectionChange()">
+                    <label for="tshirt" class="btn-label">
+                        <span id="opt-tshirt">تيشيرت أوفر سايز 👕</span>
+                        <span class="price-pill" id="pill-tshirt">600 EGP</span>
+                    </label>
+
+                    <input type="radio" name="product_type" id="hoodie" value="hoodie" class="btn-check" onchange="handleSelectionChange()">
+                    <label for="hoodie" class="btn-label">
+                        <span id="opt-hoodie">هودي 🧥</span>
+                        <span class="price-pill" id="pill-hoodie">1000 EGP</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Step 2: Enter Pet Name -->
+            <div class="form-group">
+                <label class="section-title" id="lbl-pet">2. اسم حيوانك الأليف (اختياري للطباعة):</label>
+                <input type="text" id="pet-name" class="text-input" placeholder="مثال: Kozmow / لولو / بندق..." oninput="handleSelectionChange()">
+            </div>
+
+            <!-- Step 3: Choose Design Style + Live Preview & 3 Color Swatches Directly Below -->
+            <div class="form-group">
+                <label class="section-title" id="lbl-design">3. اختر ستايل التصميم:</label>
+                <div class="designs-grid">
+                    <div>
+                        <input type="radio" name="design_style" id="retro-check" value="Retro Circle" class="btn-check" checked onchange="handleDesignChange()">
+                        <label for="retro-check" class="design-card">
+                            <div class="art-frame">
+                                <button type="button" class="zoom-pill" onclick="openLightbox(event, 'Retro Circle')" title="Zoom">🔍</button>
+                                <img id="card-img-retro" src="" alt="Retro Circle Artwork">
+                            </div>
+                            <div class="design-name">Retro Circle</div>
+                            <div class="design-sub" id="sub-retro">إطار دائري ريترو</div>
+                        </label>
+                    </div>
+
+                    <div>
+                        <input type="radio" name="design_style" id="vintage-bootleg" value="90s Vintage" class="btn-check" onchange="handleDesignChange()">
+                        <label for="vintage-bootleg" class="design-card">
+                            <div class="art-frame">
+                                <button type="button" class="zoom-pill" onclick="openLightbox(event, '90s Vintage')" title="Zoom">🔍</button>
+                                <img id="card-img-vintage" src="" alt="90s Vintage Artwork">
+                            </div>
+                            <div class="design-name">90s Vintage</div>
+                            <div class="design-sub" id="sub-vintage">بوستر فينتدج</div>
+                        </label>
+                    </div>
+
+                    <div>
+                        <input type="radio" name="design_style" id="mugshot-lines" value="Mugshot Lines" class="btn-check" onchange="handleDesignChange()">
+                        <label for="mugshot-lines" class="design-card">
+                            <div class="art-frame">
+                                <button type="button" class="zoom-pill" onclick="openLightbox(event, 'Mugshot Lines')" title="Zoom">🔍</button>
+                                <img id="card-img-mugshot" src="" alt="Mugshot Lines Artwork">
+                            </div>
+                            <div class="design-name">Mugshot Lines</div>
+                            <div class="design-sub" id="sub-mugshot">خطوط كلاسيك</div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Live Garment Preview & 3 Color Circles -->
+                <div class="design-preview-box">
+                    <div class="design-preview-meta">
+                        <span class="design-preview-badge" id="preview-item-badge">👕 تيشيرت أوفر سايز • Retro Circle</span>
+                        <span class="design-preview-badge" id="preview-color-badge">🎨 اللون: أسود</span>
+                    </div>
+
+                    <div class="garment-canvas-wrap" id="garment-preview-stage">
+                        <img id="garment-preview-img" src="" alt="Selected Garment and Design Preview">
+                        <span class="pet-name-overlay" id="preview-pet-overlay"></span>
+                    </div>
+
+                    <div class="color-swatches-bar">
+                        <span class="color-swatch-label" id="lbl-swatch-colors">ألوان القطعة لهذا التصميم:</span>
+                        <div class="swatch-circles" id="swatch-circles"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Choose Size -->
+            <div class="form-group">
+                <div class="size-header">
+                    <label class="section-title" id="lbl-size">4. المقاس المطلوب:</label>
+                    <button type="button" class="size-chart-btn" id="btn-open-chart" onclick="openSizeChart()">📏 جدول المقاسات</button>
+                </div>
+                <div class="sizes-group">
+                    <input type="radio" name="size" id="size-s" value="S" class="btn-check btn-check-size" checked onchange="updateSummary()">
+                    <label for="size-s" class="size-label">S</label>
+
+                    <input type="radio" name="size" id="size-m" value="M" class="btn-check btn-check-size" onchange="updateSummary()">
+                    <label for="size-m" class="size-label">M</label>
+
+                    <input type="radio" name="size" id="size-l" value="L" class="btn-check btn-check-size" onchange="updateSummary()">
+                    <label for="size-l" class="size-label">L</label>
+
+                    <input type="radio" name="size" id="size-xl" value="XL" class="btn-check btn-check-size" onchange="updateSummary()">
+                    <label for="size-xl" class="size-label">XL</label>
+
+                    <input type="radio" name="size" id="size-xxl" value="XXL" class="btn-check btn-check-size" onchange="updateSummary()">
+                    <label for="size-xxl" class="size-label">XXL</label>
+                </div>
+            </div>
+
+            <!-- Step 5: Governorate Dropdown -->
+            <div class="form-group">
+                <label class="section-title" id="lbl-gov" for="gov-select">5. المحافظة:</label>
+                <select id="gov-select" class="select-input" onchange="updateSummary()"></select>
+            </div>
+
+            <!-- Step 6: Detailed Address -->
+            <div class="form-group">
+                <label class="section-title" id="lbl-address" for="address-details">6. تفاصيل العنوان:</label>
+                <textarea id="address-details" class="text-input" placeholder="المنطقة، اسم الشارع، رقم العمارة، الدور، الشقة، وأقرب علامة مميزة..." oninput="updateSummary()"></textarea>
+            </div>
+        </div>
+
+        <!-- Order Summary Column -->
+        <div class="summary-col">
+            <div class="summary-card">
+                <div class="summary-title" id="sum-title">📋 ملخص طلبك</div>
+
+                <div class="summary-row">
+                    <span class="label" id="sum-lbl-prod">القطعة:</span>
+                    <span class="val" id="sum-product">تيشيرت أوفر سايز</span>
+                </div>
+                <div class="summary-row">
+                    <span class="label" id="sum-lbl-pet">اسم الأليف:</span>
+                    <span class="val is-missing" id="sum-pet">لم يُكتب بعد</span>
+                </div>
+                <div class="summary-row">
+                    <span class="label" id="sum-lbl-des">التصميم:</span>
+                    <span class="val" id="sum-design">Retro Circle</span>
+                </div>
+                <div class="summary-row">
+                    <span class="label" id="sum-lbl-color">لون القطعة:</span>
+                    <span class="val" id="sum-color">أسود</span>
+                </div>
+                <div class="summary-row">
+                    <span class="label" id="sum-lbl-size">المقاس:</span>
+                    <span class="val" id="sum-size">S</span>
+                </div>
+                <div class="summary-row">
+                    <span class="label" id="sum-lbl-gov">المحافظة:</span>
+                    <span class="val is-missing" id="sum-gov">لم تُختر بعد</span>
+                </div>
+                <div class="summary-row">
+                    <span class="label" id="sum-lbl-address">العنوان:</span>
+                    <span class="val is-missing" id="sum-address">لم يُكتب بعد</span>
+                </div>
+
+                <!-- Price + Shipping + Final Total -->
+                <div class="summary-breakdown">
+                    <div class="summary-row">
+                        <span class="label" id="sum-lbl-item-price">سعر القطعة:</span>
+                        <span class="val" dir="ltr" id="sum-item-price">600 EGP</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="label" id="sum-lbl-shipping">مصاريف الشحن:</span>
+                        <span class="val is-missing" dir="ltr" id="sum-shipping">اختر المحافظة</span>
+                    </div>
+                </div>
+
+                <div class="summary-total">
+                    <span class="label" id="sum-lbl-total">الإجمالي النهائي:</span>
+                    <span class="price-val" id="sum-price">600 EGP</span>
+                </div>
+                <div class="deposit-note" id="deposit-note">* 50% ديبوزيت (InstaPay / محفظة) لبدء الطباعة والباقي عند الاستلام</div>
+
+                <div class="photo-notice">
+                    <span class="icon">📸💬</span>
+                    <h4 id="notice-title">صورة أليفك تُرسل على الواتساب!</h4>
+                    <p id="notice-desc">بعد الضغط على الزر بالأسفل، ستُفتح محادثة الواتساب بتفاصيل طلبك جاهزة — فقط أرفق صورة حيوانك الأليف في الرسالة التالية مباشرة.</p>
+                </div>
+
+                <button onclick="sendToWhatsApp()" class="btn-whatsapp">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.244 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.97-1.861-1.869-4.335-2.898-6.974-2.899-5.443 0-9.87 4.373-9.875 9.804-.002 1.8.486 3.559 1.412 5.116l-.993 3.62 3.74-.969c.003-.001.006-.001.008-.001zm10.742-3.693c-.273-.136-1.62-.8-1.871-.892-.252-.093-.435-.138-.619.136-.184.275-.71.892-.871 1.076-.16.184-.32.206-.593.07-2.684-1.341-3.266-2.585-3.619-3.193-.272-.468-.029-.723.204-.954.21-.208.435-.506.653-.759.136-.156.183-.267.275-.445.093-.18.046-.337-.023-.474-.069-.136-.619-1.49-.848-2.043-.224-.539-.452-.466-.619-.474-.16-.008-.344-.009-.527-.009s-.481.069-.733.344c-.252.276-.962.94-.962 2.293s.985 2.659 1.122 2.842c.138.184 1.938 2.96 4.698 4.148.657.282 1.171.451 1.57.578.66.21 1.258.18 1.733.109.528-.079 1.62-.662 1.85-.929s.23-.497.161-.634c-.069-.137-.252-.206-.525-.342z"/>
+                    </svg>
+                    <span id="btn-wa-text">أكمل الطلب وأرسل الصورة</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-title" id="footer-title">تابعنا أو تواصل معنا مباشرة 🐾</div>
+        <div class="social-links">
+            <a href="https://instagram.com/furu.eg" target="_blank" rel="noopener noreferrer" class="social-btn ig" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span>Instagram</span>
+            </a>
+
+            <a href="https://facebook.com/furu.eg" target="_blank" rel="noopener noreferrer" class="social-btn fb" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+                </svg>
+                <span>Facebook</span>
+            </a>
+
+            <a href="https://tiktok.com/@furu.eg" target="_blank" rel="noopener noreferrer" class="social-btn tt" aria-label="TikTok">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                </svg>
+                <span>TikTok</span>
+            </a>
+
+            <a href="https://wa.me/201227229946" target="_blank" rel="noopener noreferrer" class="social-btn wa" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.244 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.97-1.861-1.869-4.335-2.898-6.974-2.899-5.443 0-9.87 4.373-9.875 9.804-.002 1.8.486 3.559 1.412 5.116l-.993 3.62 3.74-.969c.003-.001.006-.001.008-.001zm10.742-3.693c-.273-.136-1.62-.8-1.871-.892-.252-.093-.435-.138-.619.136-.184.275-.71.892-.871 1.076-.16.184-.32.206-.593.07-2.684-1.341-3.266-2.585-3.619-3.193-.272-.468-.029-.723.204-.954.21-.208.435-.506.653-.759.136-.156.183-.267.275-.445.093-.18.046-.337-.023-.474-.069-.136-.619-1.49-.848-2.043-.224-.539-.452-.466-.619-.474-.16-.008-.344-.009-.527-.009s-.481.069-.733.344c-.252.276-.962.94-.962 2.293s.985 2.659 1.122 2.842c.138.184 1.938 2.96 4.698 4.148.657.282 1.171.451 1.57.578.66.21 1.258.18 1.733.109.528-.079 1.62-.662 1.85-.929s.23-.497.161-.634c-.069-.137-.252-.206-.525-.342z"/>
+                </svg>
+                <span>WhatsApp</span>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-links-row">
+                <button type="button" class="info-trigger" id="faq-btn" onclick="openInfoModal('faq')">❓ الأسئلة الشائعة (FAQ)</button>
+                <button type="button" class="info-trigger" id="about-btn" onclick="openInfoModal('about')">🐾 عن FurU</button>
+                <button type="button" class="info-trigger" id="terms-btn" onclick="openInfoModal('terms')">📜 الشروط والأحكام</button>
+            </div>
+            <div class="footer-copy">© 2026 FurU — Made with love for pets 🐾</div>
+        </div>
+    </footer>
+</div>
+
+<!-- Size Chart Modal -->
+<div class="modal-overlay" id="size-modal" onclick="closeModalOnBg(event, 'size-modal')">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="modal-title">📏 جدول المقاسات (بالسنتيمتر)</h3>
+            <button class="close-modal" onclick="closeSizeChart()">✕</button>
+        </div>
+        <div class="chart-tabs">
+            <button class="chart-tab active" id="tab-tshirt" onclick="switchChartTab('tshirt')">تيشيرت أوفر سايز 👕</button>
+            <button class="chart-tab" id="tab-hoodie" onclick="switchChartTab('hoodie')">هودي 🧥</button>
+        </div>
+        <table class="size-table">
+            <thead>
+                <tr>
+                    <th id="th-size">المقاس</th>
+                    <th id="th-chest">العرض (Chest)</th>
+                    <th id="th-length">الطول (Length)</th>
+                </tr>
+            </thead>
+            <tbody id="chart-body"></tbody>
+        </table>
+        <p class="chart-note" id="chart-note">* التيشيرت بقصّة Oversized مريحة، والهودي بقصّة عادية. المقاسات بالسنتيمتر وقد تختلف بمقدار 1-2 سم.</p>
+    </div>
+</div>
+
+<!-- Design Lightbox Modal -->
+<div class="modal-overlay" id="lightbox-modal" onclick="closeModalOnBg(event, 'lightbox-modal')">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="lightbox-title">Retro Circle</h3>
+            <button class="close-modal" onclick="closeLightbox()">✕</button>
+        </div>
+        <img id="lightbox-img" class="lightbox-img" src="" alt="Full Design Artwork">
+        <p class="chart-note" id="lightbox-desc"></p>
+    </div>
+</div>
+
+<!-- Info Modal (FAQ / About / Terms) -->
+<div class="modal-overlay" id="info-modal" onclick="closeModalOnBg(event, 'info-modal')">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="info-modal-title">📜 الشروط والأحكام</h3>
+            <button class="close-modal" onclick="closeInfoModal()">✕</button>
+        </div>
+        <div class="info-modal-body" id="info-modal-body"></div>
+    </div>
+</div>
+
+<script>
+    // Fixed apparel prices in EGP
+    const PRICES = {
+        tshirt: 600,
+        hoodie: 1000,
+        currency: 'EGP'
+    };
+
+    // Egyptian Governorates and Shipping Fees (100 EGP for Cairo & Alexandria, 120 EGP for other governorates)
+    const GOVERNORATES = [
+        { id: 'cairo', ar: 'القاهرة', en: 'Cairo', shipping: 100 },
+        { id: 'alexandria', ar: 'الإسكندرية', en: 'Alexandria', shipping: 100 },
+        { id: 'giza', ar: 'الجيزة', en: 'Giza', shipping: 120 },
+        { id: 'qalyubia', ar: 'القليوبية', en: 'Qalyubia', shipping: 120 },
+        { id: 'dakahlia', ar: 'الدقهلية', en: 'Dakahlia', shipping: 120 },
+        { id: 'sharqia', ar: 'الشرقية', en: 'Sharqia', shipping: 120 },
+        { id: 'gharbia', ar: 'الغربية', en: 'Gharbia', shipping: 120 },
+        { id: 'monufia', ar: 'المنوفية', en: 'Monufia', shipping: 120 },
+        { id: 'beheira', ar: 'البحيرة', en: 'Beheira', shipping: 120 },
+        { id: 'kafr-el-sheikh', ar: 'كفر الشيخ', en: 'Kafr El Sheikh', shipping: 120 },
+        { id: 'damietta', ar: 'دمياط', en: 'Damietta', shipping: 120 },
+        { id: 'port-said', ar: 'بورسعيد', en: 'Port Said', shipping: 120 },
+        { id: 'ismailia', ar: 'الإسماعيلية', en: 'Ismailia', shipping: 120 },
+        { id: 'suez', ar: 'السويس', en: 'Suez', shipping: 120 },
+        { id: 'fayoum', ar: 'الفيوم', en: 'Fayoum', shipping: 120 },
+        { id: 'beni-suef', ar: 'بني سويف', en: 'Beni Suef', shipping: 120 },
+        { id: 'minya', ar: 'المنيا', en: 'Minya', shipping: 120 },
+        { id: 'asyut', ar: 'أسيوط', en: 'Asyut', shipping: 120 },
+        { id: 'sohag', ar: 'سوهاج', en: 'Sohag', shipping: 120 },
+        { id: 'qena', ar: 'قنا', en: 'Qena', shipping: 120 },
+        { id: 'luxor', ar: 'الأقصر', en: 'Luxor', shipping: 120 },
+        { id: 'aswan', ar: 'أسوان', en: 'Aswan', shipping: 120 },
+        { id: 'red-sea', ar: 'البحر الأحمر', en: 'Red Sea', shipping: 120 },
+        { id: 'matrouh', ar: 'مطروح', en: 'Matrouh', shipping: 120 },
+        { id: 'north-sinai', ar: 'شمال سيناء', en: 'North Sinai', shipping: 120 },
+        { id: 'south-sinai', ar: 'جنوب سيناء', en: 'South Sinai', shipping: 120 },
+        { id: 'new-valley', ar: 'الوادي الجديد', en: 'New Valley', shipping: 120 }
+    ];
+
+    const BRAND_LOGO_IMG = "logo.jpg";
+
+    // Artwork and garment mockup assets per design style
+    const ARTWORKS = {
+        'Retro Circle': {
+            artwork: "retro-art.jpg",
+            tshirt: "retro-tshirt.jpg",
+            hoodie: "retro-hoodie.jpg",
+            titleAr: "Retro Circle — إطار دائري ريترو",
+            titleEn: "Retro Circle — Checkered Frame",
+            descAr: "تصميم أليفك داخل دائرة مربعات ريترو مع اسم أليفك بخط مميز.",
+            descEn: "Your pet framed in a retro checkered circle with custom name lettering.",
+            colors: [
+                { id: 'black', hex: '#1A1A1A', tshirt: "retro-tshirt-black.jpg", hoodie: "retro-hoodie-black.jpg", filter: 'none', nameAr: 'أسود', nameEn: 'Black' },
+                { id: 'lilac', hex: '#C8A2C8', tshirt: "retro-tshirt-lilac.jpg", hoodie: "retro-hoodie-lilac.jpg", filter: 'none', nameAr: 'ليلاك / موف فاتح', nameEn: 'Lilac / Soft Purple' },
+                { id: 'olive-green', hex: '#556B2F', tshirt: "retro-tshirt-olive.jpg", hoodie: "retro-hoodie-olive.jpg", filter: 'none', nameAr: 'أخضر زيتوني', nameEn: 'Olive Green' }
+            ]
+        },
+        '90s Vintage': {
+            artwork: "90s-art.jpg",
+            tshirt: "90s-tshirt.jpg",
+            hoodie: "90s-hoodie.jpg",
+            titleAr: "90s Vintage — بوستر فينتدج",
+            titleEn: "90s Vintage — Graphic Tee Style",
+            descAr: "تصميم بوسترات التسعينات الجريء بأكثر من لقطة لأليفك مع اسم كبير وتأثيرات ريترو.",
+            descEn: "Bold 90s bootleg-style multi-pose collage of your pet with retro typography.",
+            colors: [
+                { id: 'red', hex: '#B91C1C', tshirt: "90s-tshirt-red.jpg", hoodie: "90s-hoodie-red.jpg", filter: 'none', nameAr: 'أحمر', nameEn: 'Red' },
+                { id: 'blue', hex: '#1D4ED8', tshirt: "90s-tshirt-blue.jpg", hoodie: "90s-hoodie-blue.jpg", filter: 'none', nameAr: 'أزرق', nameEn: 'Blue' },
+                { id: 'purple', hex: '#6D28D9', tshirt: "90s-tshirt-purple.jpg", hoodie: "90s-hoodie-purple.jpg", filter: 'none', nameAr: 'بنفسجي', nameEn: 'Purple' }
+            ]
+        },
+        'Mugshot Lines': {
+            artwork: "mugshot-art.jpg",
+            tshirt: "mugshot-tshirt.jpg",
+            hoodie: "mugshot-hoodie.jpg",
+            titleAr: "Mugshot Lines — خطوط كلاسيك",
+            titleEn: "Mugshot Lines — Minimalist Portrait",
+            descAr: "بورتريه فني واضح لأليفك على خلفية خطوط أفقية مع شريط الاسم بالأسفل.",
+            descEn: "Clean, high-contrast pet portrait over horizontal height-chart lines with a name bar.",
+            colors: [
+                { id: 'white', hex: '#FFFFFF', tshirt: "mugshot-tshirt.jpg", hoodie: "mugshot-hoodie.jpg", filter: 'none', nameAr: 'أبيض', nameEn: 'White' }
+            ]
+        }
+    };
+
+    let currentLang = 'ar';
+    let currentChartType = 'tshirt';
+    let selectedColorIndexByDesign = {
+        'Retro Circle': 0,
+        '90s Vintage': 0,
+        'Mugshot Lines': 0
+    };
+
+    const sizeData = {
+        tshirt: [
+            { size: 'S', chest: '54 cm', length: '72.5 cm' },
+            { size: 'M', chest: '57 cm', length: '73.5 cm' },
+            { size: 'L', chest: '60 cm', length: '74.6 cm' },
+            { size: 'XL', chest: '63 cm', length: '76.5 cm' }
+        ],
+        hoodie: [
+            { size: 'S', chest: '59 cm', length: '67.5 cm' },
+            { size: 'M', chest: '61 cm', length: '69.5 cm' },
+            { size: 'L', chest: '63.5 cm', length: '71.5 cm' },
+            { size: 'XL', chest: '66 cm', length: '73.5 cm' },
+            { size: 'XXL', chest: '68.5 cm', length: '75.5 cm' }
+        ]
+    };
+
+    const i18n = {
+        ar: {
+            dir: 'rtl',
+            langBtn: 'English 🌐',
+            announcement: '🐾 لجميع الحيوانات الأليفة (قطط، كلاب، طيور، أرانب وغيرها) • مدة التنفيذ والطباعة من 4 إلى 7 أيام عمل',
+            heroTitle: 'حيوانك الأليف..<br>على لبسك المفضل.',
+            heroSub: 'صمم قطعة ملابسك في ثوانٍ وأكمل طلبك مباشرة على الواتساب!',
+            step1: 'اختر القطعة واكتب اسم أليفك والتصميم والمقاس والمحافظة',
+            step2: 'اضغط على زر الإرسال للواتساب',
+            step3: 'ابعت صورة أليفك مباشرة في الشات! 📸',
+            lblSwatchColors: 'ألوان القطعة لهذا التصميم:',
+            lblProduct: '1. اختر نوع القطعة:',
+            optTshirt: 'تيشيرت أوفر سايز 👕',
+            optHoodie: 'هودي 🧥',
+            lblPet: '2. اسم حيوانك الأليف (اختياري للطباعة):',
+            petPlaceholder: 'مثال: Kozmow / لولو / بندق...',
+            lblDesign: '3. اختر ستايل التصميم:',
+            subRetro: 'إطار دائري ريترو',
+            subVintage: 'بوستر فينتدج',
+            subMugshot: 'خطوط كلاسيك',
+            lblSize: '4. المقاس المطلوب:',
+            btnOpenChart: '📏 جدول المقاسات',
+            lblGov: '5. المحافظة:',
+            govPlaceholder: '-- اختر المحافظة لحساب الشحن --',
+            lblAddress: '6. تفاصيل العنوان:',
+            addressPlaceholder: 'المنطقة، اسم الشارع، رقم العمارة، الدور، الشقة، وأقرب علامة مميزة...',
+            sumTitle: '📋 ملخص طلبك',
+            sumLblProd: 'القطعة:',
+            sumLblPet: 'اسم الأليف:',
+            sumLblDes: 'التصميم:',
+            sumLblColor: 'لون القطعة:',
+            sumLblSize: 'المقاس:',
+            sumLblGov: 'المحافظة:',
+            sumLblAddress: 'العنوان:',
+            missingPet: 'لم يُكتب بعد',
+            missingGov: 'لم تُختر بعد',
+            missingAddress: 'لم يُكتب بعد',
+            sumLblItemPrice: 'سعر القطعة:',
+            sumLblShipping: 'مصاريف الشحن:',
+            missingShipping: 'اختر المحافظة',
+            sumLblTotal: 'الإجمالي النهائي:',
+            depositNote: '* 50% ديبوزيت (InstaPay / محفظة) لبدء الطباعة والباقي عند الاستلام',
+            noticeTitle: 'صورة أليفك تُرسل على الواتساب!',
+            noticeDesc: 'بعد الضغط على الزر بالأسفل، ستُفتح محادثة الواتساب بتفاصيل طلبك جاهزة — فقط أرفق صورة حيوانك الأليف في الرسالة التالية مباشرة.',
+            btnWaText: 'أكمل الطلب وأرسل الصورة',
+            modalTitle: '📏 جدول المقاسات (بالسنتيمتر)',
+            thSize: 'المقاس',
+            thChest: 'العرض (Chest)',
+            thLength: 'الطول (Length)',
+            chartNote: '* التيشيرت بقصّة Oversized مريحة، والهودي بقصّة عادية. المقاسات بالسنتيمتر وقد تختلف بمقدار 1-2 سم.',
+            footerTitle: 'تابعنا أو تواصل معنا مباشرة 🐾',
+            faqBtn: '❓ الأسئلة الشائعة (FAQ)',
+            aboutBtn: '🐾 عن FurU',
+            termsBtn: '📜 الشروط والأحكام',
+            faqTitle: '❓ الأسئلة الشائعة ونصائح الصور',
+            faqHtml: `
+                <h4>هل FurU للكلاب والقطط فقط؟</h4>
+                <p>أبداً! نصمم لأي حيوان أليف تحبه: كلاب، قطط، طيور، أرانب، سلاحف، أو أي رفيق مقرب منك.</p>
+                <h4>كيف أختار أفضل صورة لأليفي؟</h4>
+                <p>اختر صورة واضحة في إضاءة جيدة يظهر فيها وجه أليفك بوضوح دون تشويش أو فلاتر ثقيلة، وسنرسل لك معاينة قبل الطباعة.</p>
+                <h4>ما نظام الدفع ومدة التنفيذ؟</h4>
+                <p>يُدفع 50% ديبوزيت عبر InstaPay أو المحفظة الإلكترونية لبدء التنفيذ، وتستغرق الطباعة من 4 إلى 7 أيام عمل، والباقي + الشحن عند الاستلام.</p>
+                <h4>هل يمكن الاستبدال أو الاسترجاع؟</h4>
+                <p>لأن كل قطعة تُطبع خصيصاً لك، لا يوجد استرجاع أو استبدال بعد الطباعة إلا في حالة عيب في الطباعة/الخامة أو خطأ في المقاس المطلوب.</p>
+            `,
+            aboutTitle: '🐾 عن FurU',
+            aboutHtml: `
+                <h4>قصتنا</h4>
+                <p>تأسست FurU في 2026 لتحويل لحظاتك اليومية مع حيوانك الأليف إلى قطع ملابس مريحة ومميزة تلبسها بفخر في كل مكان.</p>
+                <h4>لماذا FurU؟</h4>
+                <p>نجمع بين ستايلات التصميم الجريئة (Retro Circle، 90s Vintage، Mugshot Lines) وخامات التيشيرت والهودي المريحة مع تأكيد سهل ومباشر عبر الواتساب.</p>
+            `,
+            termsTitle: '📜 الشروط والأحكام — FurU',
+            termsHtml: `
+                <h4>1. الطلبات المخصصة والديبوزيت</h4>
+                <p>جميع قطع FurU تُصمم وتُطبع خصيصاً بصورة حيوانك الأليف. لتأكيد الطلب وبدء التنفيذ، يُدفع 50% ديبوزيت عبر InstaPay أو المحفظة الإلكترونية، ويُدفع الباقي مع مصاريف الشحن عند الاستلام.</p>
+                <h4>2. جودة الصور والموافقة على التصميم</h4>
+                <p>للحصول على أفضل جودة طباعة، يُرجى إرسال صورة واضحة وإضاءتها جيدة لحيوانك الأليف على الواتساب. نرسل لك معاينة للتصميم قبل الطباعة للموافقة عليها.</p>
+                <h4>3. مدة التنفيذ والشحن</h4>
+                <p>يستغرق تنفيذ وطباعة القطعة من 4 إلى 7 أيام عمل من تاريخ تأكيد الديبوزيت والموافقة على التصميم. الشحن 100 جنيه للقاهرة والإسكندرية، و120 جنيه لباقي المحافظات.</p>
+                <h4>4. الاستبدال والاسترجاع</h4>
+                <p>نظراً لأن كل قطعة مطبوعة خصيصاً بناءً على طلبك، لا يمكن استرجاع أو استبدال القطع بعد الطباعة إلا في حالة وجود خطأ في المقاس المطلوب أو عيب في الطباعة أو الخامة.</p>
+            `
+        },
+        en: {
+            dir: 'ltr',
+            langBtn: 'العربية 🌐',
+            announcement: '🐾 For ALL pets (cats, dogs, birds, bunnies & more) • Production & print time: 4–7 business days',
+            heroTitle: 'Your Pet..<br>On Your Favorite Fit.',
+            heroSub: 'Customize your piece in seconds and complete your order on WhatsApp!',
+            step1: 'Choose apparel, enter pet name, pick design, size & governorate',
+            step2: 'Tap the Send to WhatsApp button',
+            step3: 'Send your pet’s photo directly in the chat! 📸',
+            lblSwatchColors: 'Garment colors for this design:',
+            lblProduct: '1. Choose Apparel Type:',
+            optTshirt: 'Oversized T-Shirt 👕',
+            optHoodie: 'Hoodie 🧥',
+            lblPet: '2. Your Pet’s Name (Optional for print):',
+            petPlaceholder: 'e.g. Kozmow / Bella / Max...',
+            lblDesign: '3. Choose Design Style:',
+            subRetro: 'Retro Checkered Circle',
+            subVintage: '90s Vintage Poster',
+            subMugshot: 'Classic Line Portrait',
+            lblSize: '4. Select Size:',
+            btnOpenChart: '📏 Size Chart',
+            lblGov: '5. Governorate:',
+            govPlaceholder: '-- Select Governorate for Shipping --',
+            lblAddress: '6. Address Details:',
+            addressPlaceholder: 'Area, street name, building number, floor, apartment, and nearest landmark...',
+            sumTitle: '📋 Order Summary',
+            sumLblProd: 'Item:',
+            sumLblPet: 'Pet Name:',
+            sumLblDes: 'Design:',
+            sumLblColor: 'Garment Color:',
+            sumLblSize: 'Size:',
+            sumLblGov: 'Governorate:',
+            sumLblAddress: 'Address:',
+            missingPet: 'Not entered yet',
+            missingGov: 'Not selected yet',
+            missingAddress: 'Not entered yet',
+            sumLblItemPrice: 'Item Price:',
+            sumLblShipping: 'Shipping Fees:',
+            missingShipping: 'Select governorate',
+            sumLblTotal: 'Total:',
+            depositNote: '* 50% deposit (InstaPay / Wallet) to start printing • Balance on delivery',
+            noticeTitle: 'Send Your Pet Photo on WhatsApp!',
+            noticeDesc: 'After clicking below, WhatsApp will open with your order details ready — just attach your pet’s photo in the very next message.',
+            btnWaText: 'Complete Order & Send Photo',
+            modalTitle: '📏 Size Chart (in CM)',
+            thSize: 'Size',
+            thChest: 'Width (Chest)',
+            thLength: 'Length',
+            chartNote: '* The T-Shirt features an Oversized fit; the Hoodie is a regular fit. Measurements in cm (±1–2 cm).',
+            footerTitle: 'Follow us or message us directly 🐾',
+            faqBtn: '❓ FAQ & Photo Tips',
+            aboutBtn: '🐾 About FurU',
+            termsBtn: '📜 Terms & Conditions',
+            faqTitle: '❓ FAQ & Photo Tips',
+            faqHtml: `
+                <h4>Is FurU only for dogs and cats?</h4>
+                <p>Not at all! We make custom pieces for any pet—dogs, cats, birds, rabbits, reptiles, or any beloved companion.</p>
+                <h4>How do I pick the best photo of my pet?</h4>
+                <p>Send a clear, well-lit photo showing your pet's face clearly without heavy filters or blur. We share a preview for your approval before printing.</p>
+                <h4>What are the deposit and production times?</h4>
+                <p>A 50% deposit via InstaPay or mobile wallet starts production, which takes 4–7 business days, with the remaining balance + delivery paid upon receipt.</p>
+                <h4>Can custom items be returned or exchanged?</h4>
+                <p>Because each piece is custom-printed to order, returns or exchanges aren't accepted after printing unless there's a print/garment defect or a sizing error on our end.</p>
+            `,
+            aboutTitle: '🐾 About FurU',
+            aboutHtml: `
+                <h4>Our Story</h4>
+                <p>Founded in 2026, FurU turns everyday moments with your pet into comfortable, bold apparel you can wear anywhere.</p>
+                <h4>Why FurU?</h4>
+                <p>We pair expressive styles (Retro Circle, 90s Vintage, Mugshot Lines) with cozy T-shirts and hoodies and quick, direct ordering on WhatsApp.</p>
+            `,
+            termsTitle: '📜 Terms & Conditions — FurU',
+            termsHtml: `
+                <h4>1. Custom Orders & Deposit</h4>
+                <p>Every FurU piece is custom-designed and printed with your pet's portrait. A 50% deposit via InstaPay or mobile wallet is required to start production, with the remaining balance + shipping paid upon delivery.</p>
+                <h4>2. Photo Quality & Design Approval</h4>
+                <p>For the sharpest print, please send a clear, well-lit photo of your pet via WhatsApp. We will send you a digital mockup for your approval before printing begins.</p>
+                <h4>3. Production & Delivery Time</h4>
+                <p>Custom production takes 4–7 business days after deposit confirmation and mockup approval. Shipping is 100 EGP for Cairo & Alexandria, and 120 EGP for all other governorates.</p>
+                <h4>4. Returns & Exchanges</h4>
+                <p>Because each item is custom-printed to order, returns or exchanges are not accepted after printing unless there is a defect in the garment/print or an error in the ordered size.</p>
+            `
+        }
+    };
+
+    function populateGovernorates() {
+        const select = document.getElementById('gov-select');
+        const currentVal = select.value;
+        const t = i18n[currentLang];
+
+        const optionsHtml = [`<option value="">${escapeHtml(t.govPlaceholder)}</option>`]
+            .concat(GOVERNORATES.map(g => {
+                const label = currentLang === 'ar'
+                    ? `${g.ar} (${g.shipping} ${PRICES.currency})`
+                    : `${g.en} (${g.shipping} ${PRICES.currency})`;
+                return `<option value="${g.id}">${escapeHtml(label)}</option>`;
+            }))
+            .join('');
+
+        select.innerHTML = optionsHtml;
+        if (currentVal) {
+            select.value = currentVal;
+        }
+    }
+
+    function getSelectedGovernorate() {
+        const govId = document.getElementById('gov-select').value;
+        if (!govId) return null;
+        return GOVERNORATES.find(g => g.id === govId) || null;
+    }
+
+    function getActiveColorObj(designStyle) {
+        const info = ARTWORKS[designStyle];
+        const idx = selectedColorIndexByDesign[designStyle] || 0;
+        return info.colors[idx] || info.colors[0];
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function renderGarmentPreview() {
+        const prodVal = document.querySelector('input[name="product_type"]:checked').value;
+        const designStyle = document.querySelector('input[name="design_style"]:checked').value;
+        const petName = document.getElementById('pet-name').value.trim();
+        const colorObj = getActiveColorObj(designStyle);
+        const info = ARTWORKS[designStyle];
+
+        const prodLabel = prodVal === 'tshirt'
+            ? (currentLang === 'ar' ? 'تيشيرت أوفر سايز' : 'Oversized T-Shirt')
+            : (currentLang === 'ar' ? 'هودي' : 'Hoodie');
+
+        const colorName = currentLang === 'ar' ? colorObj.nameAr : colorObj.nameEn;
+
+        document.getElementById('preview-item-badge').textContent = `${prodVal === 'tshirt' ? '👕' : '🧥'} ${prodLabel} • ${designStyle}`;
+        document.getElementById('preview-color-badge').textContent = `🎨 ${currentLang === 'ar' ? 'اللون' : 'Color'}: ${colorName}`;
+
+        const previewImg = document.getElementById('garment-preview-img');
+        const chosenImg = colorObj[prodVal] || info[prodVal];
+        previewImg.onerror = function () {
+            if (previewImg.src.indexOf(info[prodVal]) === -1) {
+                previewImg.src = info[prodVal];
+            }
+        };
+        previewImg.src = chosenImg;
+        previewImg.alt = `${prodLabel} with ${designStyle}`;
+        previewImg.style.filter = colorObj.filter;
+
+        const overlay = document.getElementById('preview-pet-overlay');
+        if (petName) {
+            overlay.textContent = `🐾 ${petName}`;
+            overlay.classList.add('visible');
+        } else {
+            overlay.textContent = '';
+            overlay.classList.remove('visible');
+        }
+    }
+
+    function renderColorSwatches() {
+        const designStyle = document.querySelector('input[name="design_style"]:checked').value;
+        const colors = ARTWORKS[designStyle].colors;
+        const swatchesBar = document.querySelector('.color-swatches-bar');
+        const colorBadge = document.getElementById('preview-color-badge');
+
+        if (!colors || colors.length <= 1) {
+            swatchesBar.style.display = 'none';
+            colorBadge.style.display = 'none';
+            return;
+        }
+
+        swatchesBar.style.display = 'flex';
+        colorBadge.style.display = 'inline-block';
+
+        const activeIdx = selectedColorIndexByDesign[designStyle] || 0;
+        const container = document.getElementById('swatch-circles');
+
+        container.innerHTML = colors.map((c, idx) => {
+            const label = currentLang === 'ar' ? c.nameAr : c.nameEn;
+            const activeClass = idx === activeIdx ? 'active' : '';
+            return `<button type="button" class="color-circle-btn ${activeClass}" style="background-color:${c.hex};" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}" onclick="selectColor(${idx})"></button>`;
+        }).join('');
+    }
+
+    function selectColor(idx) {
+        const designStyle = document.querySelector('input[name="design_style"]:checked').value;
+        selectedColorIndexByDesign[designStyle] = idx;
+        renderColorSwatches();
+        renderGarmentPreview();
+        updateSummary();
+    }
+
+    function handleDesignChange() {
+        renderColorSwatches();
+        renderGarmentPreview();
+        updateSummary();
+    }
+
+    function syncAvailableSizes() {
+        const prodVal = document.querySelector('input[name="product_type"]:checked').value;
+        const xxlInput = document.getElementById('size-xxl');
+        const xxlLabel = document.querySelector('label[for="size-xxl"]');
+        if (prodVal === 'tshirt') {
+            xxlLabel.style.display = 'none';
+            if (xxlInput.checked) {
+                document.getElementById('size-xl').checked = true;
+            }
+        } else {
+            xxlLabel.style.display = 'flex';
+        }
+    }
+
+    function handleSelectionChange() {
+        syncAvailableSizes();
+        renderGarmentPreview();
+        updateSummary();
+    }
+
+    function initPage() {
+        document.getElementById('brand-logo-img').src = BRAND_LOGO_IMG;
+        document.getElementById('card-img-retro').src = ARTWORKS['Retro Circle'].artwork;
+        document.getElementById('card-img-vintage').src = ARTWORKS['90s Vintage'].artwork;
+        document.getElementById('card-img-mugshot').src = ARTWORKS['Mugshot Lines'].artwork;
+
+        document.getElementById('pill-tshirt').textContent = `${PRICES.tshirt} ${PRICES.currency}`;
+        document.getElementById('pill-hoodie').textContent = `${PRICES.hoodie} ${PRICES.currency}`;
+
+        syncAvailableSizes();
+        populateGovernorates();
+        renderColorSwatches();
+        renderGarmentPreview();
+        updateSummary();
+    }
+
+    function toggleLanguage() {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        const t = i18n[currentLang];
+
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = t.dir;
+
+        document.getElementById('lang-toggle').textContent = t.langBtn;
+        document.getElementById('announcement-strip').textContent = t.announcement;
+        document.getElementById('hero-title').innerHTML = t.heroTitle;
+        document.getElementById('hero-sub').textContent = t.heroSub;
+        document.getElementById('step-1').textContent = t.step1;
+        document.getElementById('step-2').textContent = t.step2;
+        document.getElementById('step-3').textContent = t.step3;
+        document.getElementById('lbl-swatch-colors').textContent = t.lblSwatchColors;
+        document.getElementById('lbl-product').textContent = t.lblProduct;
+        document.getElementById('opt-tshirt').textContent = t.optTshirt;
+        document.getElementById('opt-hoodie').textContent = t.optHoodie;
+        document.getElementById('lbl-pet').textContent = t.lblPet;
+        document.getElementById('pet-name').placeholder = t.petPlaceholder;
+        document.getElementById('lbl-design').textContent = t.lblDesign;
+        document.getElementById('sub-retro').textContent = t.subRetro;
+        document.getElementById('sub-vintage').textContent = t.subVintage;
+        document.getElementById('sub-mugshot').textContent = t.subMugshot;
+        document.getElementById('lbl-size').textContent = t.lblSize;
+        document.getElementById('btn-open-chart').textContent = t.btnOpenChart;
+        document.getElementById('lbl-gov').textContent = t.lblGov;
+        document.getElementById('lbl-address').textContent = t.lblAddress;
+        document.getElementById('address-details').placeholder = t.addressPlaceholder;
+        document.getElementById('sum-title').textContent = t.sumTitle;
+        document.getElementById('sum-lbl-prod').textContent = t.sumLblProd;
+        document.getElementById('sum-lbl-pet').textContent = t.sumLblPet;
+        document.getElementById('sum-lbl-des').textContent = t.sumLblDes;
+        document.getElementById('sum-lbl-color').textContent = t.sumLblColor;
+        document.getElementById('sum-lbl-size').textContent = t.sumLblSize;
+        document.getElementById('sum-lbl-gov').textContent = t.sumLblGov;
+        document.getElementById('sum-lbl-address').textContent = t.sumLblAddress;
+        document.getElementById('sum-lbl-item-price').textContent = t.sumLblItemPrice;
+        document.getElementById('sum-lbl-shipping').textContent = t.sumLblShipping;
+        document.getElementById('sum-lbl-total').textContent = t.sumLblTotal;
+        document.getElementById('deposit-note').textContent = t.depositNote;
+        document.getElementById('notice-title').textContent = t.noticeTitle;
+        document.getElementById('notice-desc').textContent = t.noticeDesc;
+        document.getElementById('btn-wa-text').textContent = t.btnWaText;
+        document.getElementById('modal-title').textContent = t.modalTitle;
+        document.getElementById('tab-tshirt').textContent = t.optTshirt;
+        document.getElementById('tab-hoodie').textContent = t.optHoodie;
+        document.getElementById('th-size').textContent = t.thSize;
+        document.getElementById('th-chest').textContent = t.thChest;
+        document.getElementById('th-length').textContent = t.thLength;
+        document.getElementById('chart-note').textContent = t.chartNote;
+        document.getElementById('footer-title').textContent = t.footerTitle;
+        document.getElementById('faq-btn').textContent = t.faqBtn;
+        document.getElementById('about-btn').textContent = t.aboutBtn;
+        document.getElementById('terms-btn').textContent = t.termsBtn;
+
+        syncAvailableSizes();
+        populateGovernorates();
+        renderColorSwatches();
+        renderGarmentPreview();
+        updateSummary();
+    }
+
+    function updateSummary() {
+        const t = i18n[currentLang];
+        const prodVal = document.querySelector('input[name="product_type"]:checked').value;
+        const designStyle = document.querySelector('input[name="design_style"]:checked').value;
+        const size = document.querySelector('input[name="size"]:checked').value;
+        const petName = document.getElementById('pet-name').value.trim();
+        const addressVal = document.getElementById('address-details').value.trim();
+        const govObj = getSelectedGovernorate();
+        const colorObj = getActiveColorObj(designStyle);
+
+        const prodLabel = prodVal === 'tshirt'
+            ? (currentLang === 'ar' ? 'تيشيرت أوفر سايز' : 'Oversized T-Shirt')
+            : (currentLang === 'ar' ? 'هودي' : 'Hoodie');
+
+        const colorLabel = currentLang === 'ar' ? colorObj.nameAr : colorObj.nameEn;
+        const itemPrice = PRICES[prodVal];
+        const shippingPrice = govObj ? govObj.shipping : 0;
+        const grandTotal = itemPrice + shippingPrice;
+
+        document.getElementById('sum-product').textContent = prodLabel;
+
+        // Pet name red if missing, black when written
+        const petEl = document.getElementById('sum-pet');
+        if (petName) {
+            petEl.textContent = petName;
+            petEl.classList.remove('is-missing');
+        } else {
+            petEl.textContent = t.missingPet;
+            petEl.classList.add('is-missing');
+        }
+
+        document.getElementById('sum-design').textContent = designStyle;
+        const colorRow = document.getElementById('sum-color').closest('.summary-row');
+        if (ARTWORKS[designStyle].colors.length <= 1) {
+            colorRow.style.display = 'none';
+        } else {
+            colorRow.style.display = 'flex';
+            document.getElementById('sum-color').textContent = colorLabel;
+        }
+        document.getElementById('sum-size').textContent = size;
+
+        // Governorate & Shipping red if missing, black when selected
+        const govEl = document.getElementById('sum-gov');
+        const shipEl = document.getElementById('sum-shipping');
+        if (govObj) {
+            govEl.textContent = currentLang === 'ar' ? govObj.ar : govObj.en;
+            govEl.classList.remove('is-missing');
+            shipEl.textContent = `${shippingPrice} ${PRICES.currency}`;
+            shipEl.classList.remove('is-missing');
+        } else {
+            govEl.textContent = t.missingGov;
+            govEl.classList.add('is-missing');
+            shipEl.textContent = t.missingShipping;
+            shipEl.classList.add('is-missing');
+        }
+
+        // Address red if missing, black when written
+        const addrEl = document.getElementById('sum-address');
+        if (addressVal) {
+            addrEl.textContent = addressVal;
+            addrEl.classList.remove('is-missing');
+        } else {
+            addrEl.textContent = t.missingAddress;
+            addrEl.classList.add('is-missing');
+        }
+
+        document.getElementById('sum-item-price').textContent = `${itemPrice} ${PRICES.currency}`;
+        document.getElementById('sum-price').textContent = `${grandTotal} ${PRICES.currency}`;
+        if (typeof updateStickySummaryTop === 'function') {
+            updateStickySummaryTop();
+        }
+    }
+
+    function openLightbox(e, designKey) {
+        e.preventDefault();
+        e.stopPropagation();
+        const info = ARTWORKS[designKey];
+        document.getElementById('lightbox-img').src = info.artwork;
+        document.getElementById('lightbox-title').textContent = currentLang === 'ar' ? info.titleAr : info.titleEn;
+        document.getElementById('lightbox-desc').textContent = currentLang === 'ar' ? info.descAr : info.descEn;
+        document.getElementById('lightbox-modal').classList.add('open');
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox-modal').classList.remove('open');
+    }
+
+    function openInfoModal(section) {
+        const t = i18n[currentLang];
+        const titleEl = document.getElementById('info-modal-title');
+        const bodyEl = document.getElementById('info-modal-body');
+
+        if (section === 'faq') {
+            titleEl.textContent = t.faqTitle;
+            bodyEl.innerHTML = t.faqHtml;
+        } else if (section === 'about') {
+            titleEl.textContent = t.aboutTitle;
+            bodyEl.innerHTML = t.aboutHtml;
+        } else {
+            titleEl.textContent = t.termsTitle;
+            bodyEl.innerHTML = t.termsHtml;
+        }
+
+        document.getElementById('info-modal').classList.add('open');
+    }
+
+    function closeInfoModal() {
+        document.getElementById('info-modal').classList.remove('open');
+    }
+
+    function renderSizeTable() {
+        const tbody = document.getElementById('chart-body');
+        tbody.innerHTML = sizeData[currentChartType].map(row => `
+            <tr>
+                <td><strong>${row.size}</strong></td>
+                <td dir="ltr">${row.chest}</td>
+                <td dir="ltr">${row.length}</td>
+            </tr>
+        `).join('');
+    }
+
+    function switchChartTab(type) {
+        currentChartType = type;
+        document.getElementById('tab-tshirt').classList.toggle('active', type === 'tshirt');
+        document.getElementById('tab-hoodie').classList.toggle('active', type === 'hoodie');
+        renderSizeTable();
+    }
+
+    function openSizeChart() {
+        const selectedProd = document.querySelector('input[name="product_type"]:checked').value;
+        switchChartTab(selectedProd);
+        document.getElementById('size-modal').classList.add('open');
+    }
+
+    function closeSizeChart() {
+        document.getElementById('size-modal').classList.remove('open');
+    }
+
+    function closeModalOnBg(e, id) {
+        if (e.target.id === id) {
+            document.getElementById(id).classList.remove('open');
+        }
+    }
+
+    function sendToWhatsApp() {
+        try {
+            const myPhoneNumber = "201227229946";
+
+            const prodVal = document.querySelector('input[name="product_type"]:checked').value;
+            const designStyle = document.querySelector('input[name="design_style"]:checked').value;
+            const size = document.querySelector('input[name="size"]:checked').value;
+            const petName = document.getElementById('pet-name').value.trim();
+            const addressVal = document.getElementById('address-details').value.trim();
+            const govObj = getSelectedGovernorate();
+            const colorObj = getActiveColorObj(designStyle);
+
+            const itemPrice = PRICES[prodVal];
+            const shippingPrice = govObj ? govObj.shipping : 0;
+            const grandTotal = itemPrice + shippingPrice;
+
+            let messageText = '';
+
+            if (currentLang === 'ar') {
+                const productLabel = prodVal === 'tshirt' ? 'تيشيرت أوفر سايز' : 'هودي';
+                const govText = govObj ? govObj.ar : 'غير محدد';
+                const shipText = govObj ? `${shippingPrice} ${PRICES.currency}` : 'يُحدد حسب المحافظة';
+
+                messageText = `مرحباً FurU! 👋🐾
+
+`;
+                messageText += `أود طلب قطعة ملابس مخصصة لحيواني الأليف بالتفاصيل التالية:
+`;
+                messageText += `---------------------------
+`;
+                messageText += `📦 نوع القطعة: ${productLabel}
+`;
+                if (petName) {
+                    messageText += `🐶 اسم الأليف: ${petName}
+`;
+                }
+                messageText += `🎨 ستايل التصميم: ${designStyle}
+`;
+                messageText += `🖌️ لون القطعة: ${colorObj.nameAr}
+`;
+                messageText += `📏 المقاس: ${size}
+`;
+                messageText += `📍 المحافظة: ${govText}
+`;
+                if (addressVal) {
+                    messageText += `🏠 العنوان: ${addressVal}
+`;
+                }
+                messageText += `---------------------------
+`;
+                messageText += `💵 سعر القطعة: ${itemPrice} ${PRICES.currency}
+`;
+                messageText += `🚚 مصاريف الشحن: ${shipText}
+`;
+                messageText += `💰 الإجمالي النهائي: ${grandTotal} ${PRICES.currency}
+`;
+                messageText += `---------------------------
+`;
+                messageText += `📸 سأقوم بإرسال صورة حيواني الأليف الآن في الرسالة التالية مباشرة!`;
+            } else {
+                const productLabel = prodVal === 'tshirt' ? 'Oversized T-Shirt' : 'Hoodie';
+                const govText = govObj ? govObj.en : 'Not selected';
+                const shipText = govObj ? `${shippingPrice} ${PRICES.currency}` : 'TBD by governorate';
+
+                messageText = `Hi FurU! 👋🐾
+
+`;
+                messageText += `I'd like to order a custom pet apparel piece with these details:
+`;
+                messageText += `---------------------------
+`;
+                messageText += `📦 Item: ${productLabel}
+`;
+                if (petName) {
+                    messageText += `🐶 Pet Name: ${petName}
+`;
+                }
+                messageText += `🎨 Design Style: ${designStyle}
+`;
+                messageText += `🖌️ Garment Color: ${colorObj.nameEn}
+`;
+                messageText += `📏 Size: ${size}
+`;
+                messageText += `📍 Governorate: ${govText}
+`;
+                if (addressVal) {
+                    messageText += `🏠 Address: ${addressVal}
+`;
+                }
+                messageText += `---------------------------
+`;
+                messageText += `💵 Item Price: ${itemPrice} ${PRICES.currency}
+`;
+                messageText += `🚚 Shipping Fees: ${shipText}
+`;
+                messageText += `💰 Grand Total: ${grandTotal} ${PRICES.currency}
+`;
+                messageText += `---------------------------
+`;
+                messageText += `📸 I'm sending my pet's photo right now in the next message!`;
+            }
+
+            const encodedText = encodeURIComponent(messageText);
+            const whatsAppUrl = `https://wa.me/${myPhoneNumber}?text=${encodedText}`;
+
+            window.open(whatsAppUrl, '_blank', 'noopener,noreferrer');
+        } catch (err) {
+            const noticeDesc = document.getElementById('notice-desc');
+            if (noticeDesc) {
+                noticeDesc.textContent = currentLang === 'ar'
+                    ? 'تعذر فتح الواتساب تلقائياً، يرجى التواصل مباشرة على +201227229946.'
+                    : 'Could not open WhatsApp automatically; please message +201227229946 directly.';
+            }
+        }
+    }
+
+    let lastScrollY = window.scrollY || window.pageYOffset || 0;
+    let currentStickyTop = 20;
+
+    function updateStickySummaryTop(isScrollEvent = false) {
+        const card = document.querySelector('.summary-card');
+        if (!card) return;
+
+        if (window.innerWidth <= 840) {
+            card.style.top = '';
+            lastScrollY = window.scrollY || window.pageYOffset || 0;
+            currentStickyTop = 20;
+            return;
+        }
+
+        const margin = 20;
+        const cardHeight = card.offsetHeight;
+        const viewportHeight = window.innerHeight;
+        const maxTop = margin;
+        const minTop = Math.min(margin, viewportHeight - cardHeight - margin);
+
+        const currentScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+        const deltaY = isScrollEvent ? (currentScrollY - lastScrollY) : 0;
+        lastScrollY = currentScrollY;
+
+        if (currentScrollY <= 0) {
+            currentStickyTop = maxTop;
+        } else {
+            currentStickyTop = Math.max(minTop, Math.min(maxTop, currentStickyTop - deltaY));
+        }
+
+        card.style.top = `${Math.round(currentStickyTop)}px`;
+    }
+
+    window.addEventListener('scroll', () => updateStickySummaryTop(true), { passive: true });
+    window.addEventListener('resize', () => updateStickySummaryTop(false));
+
+    initPage();
+    renderSizeTable();
+    updateStickySummaryTop(false);
+</script>
+
+</body>
+</html>
