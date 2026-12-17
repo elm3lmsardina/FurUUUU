@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.jpg';
+import { SITE } from '../data/site';
+import { homePath, type Dictionary } from '../i18n';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+const otherLang = t.lang === 'ar' ? 'en' : 'ar';
+---
+
+<div class="announcement-strip">{t.announcement}</div>
+
+<header>
+  <a class="logo" href={homePath(t.lang)} style="text-decoration:none">
+    <div class="logo-mark">
+      <Image src={logo} alt={`${SITE.name} logo`} width={104} height={104} loading="eager" />
+    </div>
+    <div class="logo-words">
+      <div class="logo-text">Fur<span>U</span></div>
+      <span class="logo-est">Est. {SITE.foundingYear}</span>
+    </div>
+  </a>
+  <div class="header-actions">
+    <a class="lang-btn" id="lang-toggle" href={homePath(otherLang)} hreflang={otherLang} lang={otherLang}>
+      {t.switchLang}
+    </a>
+  </div>
+</header>

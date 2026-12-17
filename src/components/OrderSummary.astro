@@ -1,0 +1,130 @@
+---
+import type { Dictionary } from '../i18n';
+import { SITE, whatsappLink } from '../data/site';
+import PawTrail from './PawTrail.astro';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+const s = t.summary;
+// Nothing is picked on first load, so every value starts empty.
+const empty = '—';
+const p = t.payFlow;
+// Flat line icons in the page's outline style
+const icons = {
+  design: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  approve: '<path d="M20 6 9 17l-5-5"/>',
+  deposit: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+  delivery: '<path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>',
+};
+const steps = [
+  { icon: icons.design, text: p.design },
+  { icon: icons.approve, text: p.approve },
+  { icon: icons.deposit, text: p.deposit, amountId: 'sum-deposit' },
+  { icon: icons.delivery, text: p.delivery, amountId: 'sum-on-delivery' },
+];
+const waDisplay = `+${SITE.whatsappNumber.slice(0, 2)} ${SITE.whatsappNumber.slice(2, 5)} ${SITE.whatsappNumber.slice(5, 8)} ${SITE.whatsappNumber.slice(8)}`;
+---
+
+<div class="summary-card">
+  <h2 class="summary-title">{s.title}</h2>
+  <PawTrail t={t} />
+
+  <div class="summary-row">
+    <span class="label">{s.product}</span>
+    <span class="val is-missing" id="sum-product">{empty}</span>
+  </div>
+  <div class="summary-row">
+    <span class="label">{s.pet}</span>
+    <span class="val is-missing" id="sum-pet">{empty}</span>
+  </div>
+  <div class="summary-row">
+    <span class="label">{s.design}</span>
+    <span class="val is-missing" id="sum-design">{empty}</span>
+  </div>
+  <div class="summary-row" id="sum-color-row">
+    <span class="label">{s.color}</span>
+    <span class="val is-missing" id="sum-color">{empty}</span>
+  </div>
+  <div class="summary-row">
+    <span class="label">{s.size}</span>
+    <span class="val is-missing" id="sum-size">{empty}</span>
+  </div>
+  <div class="summary-row">
+    <span class="label">{s.contact}</span>
+    <span class="val is-missing" id="sum-contact">{empty}</span>
+  </div>
+  <div class="summary-row">
+    <span class="label">{s.gov}</span>
+    <span class="val is-missing" id="sum-gov">{s.missingGov}</span>
+  </div>
+  <div class="summary-row">
+    <span class="label">{s.address}</span>
+    <span class="val is-missing" id="sum-address">{s.missingAddress}</span>
+  </div>
+
+  <div class="summary-breakdown">
+    <div class="summary-row">
+      <span class="label">{s.itemPrice}</span>
+      <span class="val is-missing" id="sum-item-price">{empty}</span>
+    </div>
+    <div class="summary-row">
+      <span class="label">{s.shipping}</span>
+      <span class="val is-missing" id="sum-shipping">{s.missingShipping}</span>
+    </div>
+  </div>
+
+  <div class="summary-total">
+    <span class="label" id="sum-total-label">{s.totalNoShipping}</span>
+    <span class="price-val" id="sum-price">{empty}</span>
+  </div>
+
+  <!-- Nothing is paid at order time: the deposit comes after the client approves the design.
+       The steps light up one after another, on a loop, so the order of events reads at a glance. -->
+  <section class="pay-flow" aria-labelledby="pay-flow-title">
+    <div class="pay-flow-head">
+      <h3 class="pay-flow-title" id="pay-flow-title">{p.title}</h3>
+      <span class="pay-flow-badge">{p.badge}</span>
+    </div>
+    <ol class="pay-steps">
+      {
+        steps.map((step, i) => (
+          <li class="pay-step" style={`--n:${i}`}>
+            <span class="pay-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" set:html={step.icon} />
+            </span>
+            <span class="pay-text">
+              <span>{step.text}</span>
+              {step.amountId && (
+                <span class="pay-amount val" id={step.amountId}>
+                  {empty}
+                </span>
+              )}
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="deposit-note">{p.methods}</p>
+  </section>
+
+  <button type="button" id="btn-whatsapp" class="btn-whatsapp" data-send-order>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.244 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.97-1.861-1.869-4.335-2.898-6.974-2.899-5.443 0-9.87 4.373-9.875 9.804-.002 1.8.486 3.559 1.412 5.116l-.993 3.62 3.74-.969c.003-.001.006-.001.008-.001zm10.742-3.693c-.273-.136-1.62-.8-1.871-.892-.252-.093-.435-.138-.619.136-.184.275-.71.892-.871 1.076-.16.184-.32.206-.593.07-2.684-1.341-3.266-2.585-3.619-3.193-.272-.468-.029-.723.204-.954.21-.208.435-.506.653-.759.136-.156.183-.267.275-.445.093-.18.046-.337-.023-.474-.069-.136-.619-1.49-.848-2.043-.224-.539-.452-.466-.619-.474-.16-.008-.344-.009-.527-.009s-.481.069-.733.344c-.252.276-.962.94-.962 2.293s.985 2.659 1.122 2.842c.138.184 1.938 2.96 4.698 4.148.657.282 1.171.451 1.57.578.66.21 1.258.18 1.733.109.528-.079 1.62-.662 1.85-.929s.23-.497.161-.634c-.069-.137-.252-.206-.525-.342z"
+      ></path>
+    </svg>
+    <span>{t.btnWaText}</span>
+  </button>
+  <p class="send-caption" id="notice-desc">{t.noticeDesc}</p>
+  <ul class="trust-line">
+    <li>{t.trust.exchange}</li>
+    <li>
+      {t.trust.contact} <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" dir="ltr">{waDisplay}</a>
+    </li>
+    <li><button type="button" class="trust-terms" data-open-dialog="terms-modal">{t.termsBtn}</button></li>
+  </ul>
+  <p class="order-error" id="order-error" role="alert" hidden></p>
+</div>

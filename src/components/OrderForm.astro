@@ -1,0 +1,216 @@
+---
+import { Image } from 'astro:assets';
+import { DESIGNS } from '../data/designs';
+import { GOVERNORATES, PRICES, SIZES, whatsappLink, type ProductId } from '../data/site';
+import type { Dictionary } from '../i18n';
+import { mockupSources, type DesignClient } from '../lib/images';
+
+interface Props {
+  t: Dictionary;
+  designs: DesignClient[];
+}
+
+const { t, designs } = Astro.props;
+const isAr = t.lang === 'ar';
+const products: ProductId[] = ['tshirt', 'hoodie'];
+
+// Nothing is preselected: every pick is the visitor's own. Until they pick, the preview shows
+// the first design on a T-shirt as a sample.
+const initialDesign = designs[0];
+const initialColor = initialDesign.colors[0];
+const initialMockup = initialColor.mockups.tshirt;
+const initialColorName = isAr ? initialColor.nameAr : initialColor.nameEn;
+---
+
+<!-- 1. Apparel type -->
+<div class="form-group" data-step="product">
+  <span class="section-title" id="lbl-product">{t.lblProduct} <span class="field-tag">{t.requiredTag}</span></span>
+  <div class="options-group" role="radiogroup" aria-labelledby="lbl-product">
+    {
+      products.map((p) => (
+        <>
+          <input type="radio" name="product_type" id={p} value={p} class="btn-check" />
+          <label for={p} class="btn-label">
+            <span>{t.products[p].option}</span>
+            <span class="price-pill">{PRICES[p]} {t.currency}</span>
+          </label>
+        </>
+      ))
+    }
+  </div>
+</div>
+
+<!-- 2. Pet name -->
+<div class="form-group" data-step="pet">
+  <label class="section-title" for="pet-name">{t.lblPet} <span class="field-tag">{t.requiredTag}</span></label>
+  <input type="text" id="pet-name" class="text-input" placeholder={t.petPlaceholder} autocomplete="off" required />
+</div>
+
+<!-- 3. Design style + live preview -->
+<div class="form-group" data-step="design">
+  <span class="section-title" id="lbl-design">{t.lblDesign} <span class="field-tag">{t.requiredTag}</span></span>
+  <div class="designs-grid" role="radiogroup" aria-labelledby="lbl-design">
+    {
+      DESIGNS.map((d) => (
+        <div>
+          <input type="radio" name="design_style" id={`design-${d.slug}`} value={d.name} class="btn-check" />
+          <label for={`design-${d.slug}`} class="design-card">
+            <div class="art-frame">
+              <button type="button" class="zoom-pill" data-zoom={d.name} title={t.zoom} aria-label={`${t.zoom}: ${d.name}`}>
+                🔍
+              </button>
+              <Image
+                src={d.artwork}
+                alt={`${d.name} — ${isAr ? d.subAr : d.subEn}`}
+                widths={[200, 400]}
+                sizes="(max-width: 560px) 30vw, 200px"
+                format="webp"
+                loading="eager"
+              />
+            </div>
+            <div class="design-name">{d.name}</div>
+            <div class="design-sub">{isAr ? d.subAr : d.subEn}</div>
+          </label>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="design-preview-box">
+    <div class="design-preview-meta">
+      <span class="design-preview-badge" id="preview-item-badge">
+        {t.previewHint}
+      </span>
+    </div>
+
+    <div class="garment-canvas-wrap">
+      <img
+        id="garment-preview-img"
+        src={initialMockup.src}
+        srcset={initialMockup.srcset}
+        sizes={mockupSources.sizes}
+        width="800"
+        height="800"
+        decoding="async"
+        alt={`${t.products.tshirt.label} — ${initialDesign.name} — ${initialColorName}`}
+      />
+      <span class="pet-name-overlay" id="preview-pet-overlay" aria-live="polite"></span>
+    </div>
+
+    <div class="color-swatches-bar">
+      <span class="color-swatch-label" id="lbl-swatch-colors">{t.lblSwatchColors} <span class="field-tag">{t.requiredTag}</span></span>
+      <span class="swatch-color-name" id="swatch-color-name" aria-live="polite"></span>
+      <div class="swatch-circles" id="swatch-circles" role="group" aria-labelledby="lbl-swatch-colors">
+        {
+          initialDesign.colors.map((c, i) => {
+            const label = isAr ? c.nameAr : c.nameEn;
+            return (
+              <span class="swatch-item">
+                <button
+                  type="button"
+                  class="color-circle-btn"
+                  style={`background-color:${c.hex};`}
+                  title={label}
+                  aria-label={label}
+                  aria-pressed="false"
+                  data-color-index={i}
+                />
+                <span class="swatch-name" aria-hidden="true">{label}</span>
+              </span>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. Size -->
+<div class="form-group" data-step="size">
+  <div class="size-header">
+    <span class="section-title" id="lbl-size">{t.lblSize} <span class="field-tag">{t.requiredTag}</span></span>
+    <button type="button" class="size-chart-btn" id="btn-open-chart">{t.btnOpenChart}</button>
+  </div>
+  <div class="sizes-group" role="radiogroup" aria-labelledby="lbl-size">
+    {
+      SIZES.map((s) => {
+        // XXL is hoodie-only: hidden until the hoodie is picked.
+        const tshirtOnlyHidden = s === 'XXL';
+        return (
+          <>
+            <input
+              type="radio"
+              name="size"
+              id={`size-${s.toLowerCase()}`}
+              value={s}
+              class="btn-check btn-check-size"
+              disabled={tshirtOnlyHidden}
+            />
+            <label for={`size-${s.toLowerCase()}`} class="size-label" style={tshirtOnlyHidden ? 'display:none' : undefined}>
+              {s}
+            </label>
+          </>
+        );
+      })
+    }
+  </div>
+</div>
+
+<!-- 5. Customer name and phone: one step, two fields side by side -->
+<div class="form-group" data-step="contact">
+  <span class="section-title" id="lbl-contact">{t.lblContact} <span class="field-tag">{t.requiredTag}</span></span>
+  <div class="field-pair" role="group" aria-labelledby="lbl-contact">
+    <input
+      type="text"
+      id="customer-name"
+      class="text-input"
+      placeholder={t.namePlaceholder}
+      aria-label={t.namePlaceholder}
+      autocomplete="name"
+      required
+    />
+    <input
+      type="tel"
+      id="customer-phone"
+      class="text-input phone-input"
+      placeholder={t.phonePlaceholder}
+      aria-label={t.phonePlaceholder}
+      autocomplete="tel"
+      inputmode="tel"
+      dir="ltr"
+      required
+    />
+  </div>
+</div>
+
+<!-- 6. Governorate -->
+<div class="form-group" data-step="gov">
+  <label class="section-title" for="gov-select">{t.lblGov} <span class="field-tag">{t.requiredTag}</span></label>
+  <select id="gov-select" class="select-input" autocomplete="address-level1" required>
+    <option value="" disabled selected hidden>{t.govPlaceholder}</option>
+    {
+      GOVERNORATES.map((g) => (
+        <option value={g.id}>
+          {isAr ? g.ar : g.en} ({g.shipping} {t.currency})
+        </option>
+      ))
+    }
+  </select>
+  <p class="field-hint">{t.govHint}</p>
+</div>
+
+<!-- 7. Address -->
+<div class="form-group" data-step="address">
+  <label class="section-title" for="address-details">{t.lblAddress} <span class="field-tag">{t.requiredTag}</span></label>
+  <textarea id="address-details" class="text-input" placeholder={t.addressPlaceholder} autocomplete="street-address"></textarea>
+</div>
+
+<!-- Anything outside the three styles is arranged by chat. -->
+<a class="custom-card" href={whatsappLink(t.custom.message)} target="_blank" rel="noopener noreferrer">
+  <span class="custom-card-icon" aria-hidden="true">✨</span>
+  <span class="custom-card-text">
+    <strong>{t.custom.title}</strong>
+    <span>{t.custom.body}</span>
+  </span>
+  <span class="custom-card-cta">{t.custom.cta}</span>
+</a>

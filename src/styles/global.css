@@ -1,0 +1,2166 @@
+:root {
+    --bg-color: #F6F2EA;
+    --white: #FFFFFF;
+    --dark-color: #1A1A1A;
+    --muted-text: #4A4A4A;
+    --terracotta: #D35D43;
+    --forest-green: #3D5A45;
+    --ochre: #DCA042;
+    --whatsapp-green: #25D366;
+    --missing-red: #C62828;
+}
+
+/* Global box sizing and typography reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--dark-color);
+    padding: 12px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1040px;
+    width: 100%;
+    background: var(--white);
+    border: 4px solid var(--dark-color);
+    border-radius: 24px;
+    padding: 36px;
+    box-shadow: 8px 8px 0px var(--dark-color);
+    margin: 16px auto;
+}
+
+/* Top Announcement Banner (All pets + 4-7 business days lead time) */
+.announcement-strip {
+    background: var(--ochre);
+    color: var(--dark-color);
+    border: 3px solid var(--dark-color);
+    border-radius: 16px;
+    padding: 10px 16px;
+    margin-bottom: 22px;
+    box-shadow: 3px 3px 0px var(--dark-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px dashed var(--dark-color);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-mark {
+    width: 52px;
+    height: 52px;
+    background-color: var(--bg-color);
+    border: 3px solid var(--dark-color);
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 2px 2px 0px var(--dark-color);
+    flex-shrink: 0;
+}
+
+.logo-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.logo-text {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: 30px;
+    letter-spacing: -0.5px;
+    color: var(--dark-color);
+    display: flex;
+    gap: 2px;
+    direction: ltr;
+}
+
+.logo-text span {
+    color: var(--forest-green);
+}
+
+.logo-words {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1;
+}
+
+/* Small tilted "Est. 2026" stamp under the wordmark */
+.logo-est {
+    margin-top: 4px;
+    padding: 1px 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    direction: ltr;
+    color: var(--dark-color);
+    background: var(--ochre);
+    border: 2px solid var(--dark-color);
+    border-radius: 6px;
+    box-shadow: 1.5px 1.5px 0 var(--dark-color);
+    transform: rotate(-3deg);
+}
+
+/* "Want something custom?" link card under the designs */
+.custom-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+    padding: 12px 14px;
+    border: 2px dashed var(--dark-color);
+    border-radius: 14px;
+    background: var(--bg-color);
+    color: var(--dark-color);
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.custom-card:hover {
+    background: #FBF3E2;
+    transform: translateY(-1px);
+}
+
+.custom-card-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.custom-card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--muted-text);
+}
+
+.custom-card-text strong {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--dark-color);
+}
+
+.custom-card-cta {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    border: 2px solid var(--dark-color);
+    border-radius: 10px;
+    background: var(--whatsapp-green);
+    box-shadow: 2px 2px 0 var(--dark-color);
+}
+
+@media (max-width: 560px) {
+    .custom-card {
+        flex-wrap: wrap;
+    }
+    .custom-card-cta {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Name and phone side by side; stacked on narrow phones */
+.field-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+@media (max-width: 420px) {
+    .field-pair {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Keep the placeholder on the reading side in Arabic while digits stay left to right */
+[dir="rtl"] .phone-input:placeholder-shown {
+    direction: rtl;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lang-btn {
+    font-weight: 800;
+    font-size: 14px;
+    border: 3px solid var(--dark-color);
+    padding: 6px 16px;
+    border-radius: 20px;
+    background: var(--ochre);
+    color: var(--dark-color);
+    cursor: pointer;
+    box-shadow: 2px 2px 0px var(--dark-color);
+    transition: all 0.15s ease;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.lang-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px var(--dark-color);
+}
+
+.hero-section {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 36px;
+    align-items: stretch;
+}
+
+@media (max-width: 840px) {
+    .hero-section {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .container {
+        padding: 20px;
+    }
+    .headline h1 {
+        font-size: 28px;
+    }
+}
+
+.headline h1 {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 10px;
+    color: var(--dark-color);
+}
+
+.headline p {
+    font-size: 16px;
+    color: var(--muted-text);
+    margin-bottom: 22px;
+    font-weight: 600;
+}
+
+.steps {
+    list-style: none;
+    margin-bottom: 24px;
+}
+
+.steps li {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.steps li span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--terracotta);
+    color: var(--white);
+    border-radius: 50%;
+    border: 3px solid var(--dark-color);
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 2px 2px 0 var(--dark-color);
+    flex-shrink: 0;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group .section-title {
+    display: block;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.size-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.size-header .section-title {
+    margin-bottom: 0;
+}
+
+.size-chart-btn {
+    background: var(--bg-color);
+    border: 2px solid var(--dark-color);
+    border-radius: 10px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 2px 2px 0px var(--dark-color);
+    transition: all 0.15s ease;
+}
+
+.size-chart-btn:hover {
+    background: var(--ochre);
+}
+
+.options-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Visually hidden but still focusable and announced (was display:none, which broke keyboard use) */
+.btn-check {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+    opacity: 0;
+}
+
+.btn-check:focus-visible + .btn-label,
+.btn-check:focus-visible + .design-card,
+.btn-check:focus-visible + .size-label {
+    outline: 3px solid var(--terracotta);
+    outline-offset: 3px;
+}
+
+.btn-label {
+    flex: 1;
+    min-width: 130px;
+    text-align: center;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    background: var(--white);
+    border: 3px solid var(--dark-color);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+    box-shadow: 3px 3px 0px var(--dark-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.btn-label .price-pill {
+    font-size: 13px;
+    font-weight: 800;
+    background: var(--ochre);
+    color: var(--dark-color);
+    padding: 2px 10px;
+    border-radius: 8px;
+    border: 2px solid var(--dark-color);
+    direction: ltr;
+}
+
+.btn-check:checked + .btn-label {
+    background: var(--forest-green);
+    color: var(--white);
+    box-shadow: 1px 1px 0 var(--dark-color);
+    transform: translate(2px, 2px);
+}
+
+/* Pure Artwork Cards Grid */
+.designs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+@media (max-width: 560px) {
+    .designs-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+    .design-card {
+        padding: 6px;
+        border-radius: 14px;
+    }
+    .art-frame {
+        aspect-ratio: 1 / 1.05;
+        margin-bottom: 6px;
+        border-radius: 9px;
+    }
+    .zoom-pill {
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
+        top: 4px;
+        right: 4px;
+    }
+    .design-card .design-name {
+        font-size: 12px;
+    }
+    .design-card .design-sub {
+        font-size: 10px;
+        line-height: 1.2;
+    }
+}
+
+.design-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--bg-color);
+    border: 3px solid var(--dark-color);
+    border-radius: 18px;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: 4px 4px 0px var(--dark-color);
+    text-align: center;
+    position: relative;
+}
+
+.design-card:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0px var(--dark-color);
+}
+
+.art-frame {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #FBF9F5;
+    border: 2.5px solid var(--dark-color);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.art-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.zoom-pill {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: var(--white);
+    color: var(--dark-color);
+    border: 2px solid var(--dark-color);
+    border-radius: 8px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    box-shadow: 1.5px 1.5px 0px var(--dark-color);
+    cursor: zoom-in;
+    z-index: 2;
+}
+
+.zoom-pill:hover {
+    background: var(--ochre);
+}
+
+.design-card .design-name {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.design-card .design-sub {
+    font-size: 12px;
+    opacity: 0.9;
+    margin-top: 2px;
+    font-weight: 600;
+}
+
+.btn-check:checked + .design-card {
+    background: var(--forest-green);
+    color: var(--white);
+    box-shadow: 1px 1px 0 var(--dark-color);
+    transform: translate(2px, 2px);
+}
+
+/* Live Garment + Color Swatches Stage */
+.design-preview-box {
+    background: var(--bg-color);
+    border: 3px solid var(--dark-color);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 5px 5px 0px var(--dark-color);
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.design-preview-meta {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.design-preview-badge {
+    background: var(--white);
+    border: 2.5px solid var(--dark-color);
+    border-radius: 12px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 2px 2px 0px var(--dark-color);
+}
+
+.garment-canvas-wrap {
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 1 / 1;
+    border: 3px solid var(--dark-color);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #EFEAE0;
+    box-shadow: 3px 3px 0px var(--dark-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.garment-canvas-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: filter 0.2s ease;
+}
+
+.pet-name-overlay {
+    position: absolute;
+    bottom: 12px;
+    background: var(--ochre);
+    color: var(--dark-color);
+    border: 2.5px solid var(--dark-color);
+    border-radius: 10px;
+    padding: 3px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 2px 2px 0px var(--dark-color);
+    display: none;
+}
+
+.pet-name-overlay.visible {
+    display: inline-block;
+}
+
+.color-swatches-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.color-swatch-label {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--dark-color);
+}
+
+.swatch-circles {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.color-circle-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 3px solid var(--dark-color);
+    cursor: pointer;
+    box-shadow: 2px 2px 0px var(--dark-color);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.color-circle-btn:hover {
+    transform: scale(1.08);
+}
+
+.color-circle-btn.active {
+    transform: scale(1.14);
+    box-shadow: 0 0 0 3px var(--white), 0 0 0 6px var(--dark-color);
+}
+
+.text-input,
+.select-input {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 16px;
+    font-weight: 700;
+    border: 3px solid var(--dark-color);
+    border-radius: 14px;
+    background: var(--bg-color);
+    color: var(--dark-color);
+    outline: none;
+    box-shadow: 2px 2px 0px var(--dark-color);
+    transition: background 0.15s ease;
+}
+
+.text-input:focus,
+.select-input:focus {
+    background: var(--white);
+}
+
+.select-input {
+    cursor: pointer;
+}
+
+textarea.text-input {
+    resize: vertical;
+    min-height: 82px;
+}
+
+.sizes-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.size-label {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+    border: 3px solid var(--dark-color);
+    border-radius: 12px;
+    cursor: pointer;
+    background: var(--white);
+    box-shadow: 2px 2px 0px var(--dark-color);
+    transition: all 0.15s ease;
+}
+
+.btn-check-size:checked + .size-label {
+    background: var(--terracotta);
+    color: var(--white);
+    box-shadow: 1px 1px 0 var(--dark-color);
+    transform: translate(1px, 1px);
+}
+
+.summary-col {
+    width: 100%;
+}
+
+/* Scrolls naturally on mobile; stays inside its column and glides smoothly with scroll on PC */
+.summary-card {
+    background: var(--bg-color);
+    border: 3px solid var(--dark-color);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 5px 5px 0px var(--dark-color);
+}
+
+@media (min-width: 841px) {
+    .summary-card {
+        position: -webkit-sticky;
+        position: sticky;
+        top: 20px;
+    }
+}
+
+.summary-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed var(--dark-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.summary-row .label {
+    color: var(--muted-text);
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+/* Muted while empty, dark once filled. Red is kept for real errors after a send attempt. */
+.summary-row .val {
+    font-weight: 800;
+    color: var(--dark-color);
+    text-align: end;
+    word-break: break-word;
+    transition: color 0.15s ease;
+}
+
+.summary-row .val.is-missing {
+    color: var(--muted-text);
+    font-weight: 600;
+}
+
+.summary-breakdown {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 2px dashed var(--dark-color);
+}
+
+.summary-total {
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 2px solid var(--dark-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.summary-total .label {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--dark-color);
+}
+
+.summary-total .price-val {
+    font-size: 20px;
+    font-weight: 800;
+    background: var(--ochre);
+    color: var(--dark-color);
+    padding: 4px 12px;
+    border-radius: 10px;
+    border: 2px solid var(--dark-color);
+    direction: ltr;
+}
+
+/* How payment works: a timeline whose steps light up one after another, on a loop.
+   Nothing is paid until the client has approved their design. */
+.pay-flow {
+    --pay-cycle: 6s;
+    --pay-step: 1.5s; /* --pay-cycle / number of steps */
+    margin-top: 14px;
+    background: var(--white);
+    border: 2px dashed var(--dark-color);
+    border-radius: 14px;
+    padding: 12px 14px 10px;
+}
+
+.pay-flow-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin-bottom: 12px;
+}
+
+.pay-flow-title {
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.pay-flow-badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 10px;
+    border: 2px solid var(--dark-color);
+    border-radius: 999px;
+    background: var(--forest-green);
+    color: var(--white);
+    box-shadow: 2px 2px 0 var(--dark-color);
+    transform: rotate(-2deg);
+    animation: badge-wiggle var(--pay-cycle) ease-in-out infinite;
+}
+
+@keyframes badge-wiggle {
+    0%, 86%, 100% { transform: rotate(-2deg); }
+    89% { transform: rotate(3deg) scale(1.06); }
+    92% { transform: rotate(-4deg) scale(1.06); }
+    95% { transform: rotate(1deg); }
+}
+
+.pay-steps {
+    list-style: none;
+    margin-bottom: 10px;
+}
+
+.pay-step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.pay-step:last-child {
+    padding-bottom: 0;
+}
+
+/* The connector to the next step, which fills in as the highlight moves down */
+.pay-step:not(:last-child)::before,
+.pay-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 15px;
+    top: 34px;
+    bottom: 2px;
+    width: 3px;
+    border-radius: 2px;
+    background: #DDD5C5;
+}
+
+.pay-step:not(:last-child)::after {
+    background: var(--terracotta);
+    transform: scaleY(0);
+    transform-origin: top;
+    animation: pay-line var(--pay-cycle) linear infinite;
+    animation-delay: calc(var(--n) * var(--pay-step));
+}
+
+@keyframes pay-line {
+    0%, 12% { transform: scaleY(0); opacity: 1; }
+    25% { transform: scaleY(1); opacity: 1; }
+    85% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1); opacity: 0; }
+}
+
+.pay-icon {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    width: 33px;
+    height: 33px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    border: 2px solid var(--dark-color);
+    border-radius: 50%;
+    background: var(--bg-color);
+    animation: pay-pop var(--pay-cycle) ease-in-out infinite;
+    animation-delay: calc(var(--n) * var(--pay-step));
+}
+
+@keyframes pay-pop {
+    0% { background: var(--bg-color); transform: scale(1); box-shadow: none; }
+    5%, 20% { background: var(--ochre); transform: scale(1.15); box-shadow: 2px 2px 0 var(--dark-color); }
+    28%, 100% { background: var(--bg-color); transform: scale(1); box-shadow: none; }
+}
+
+.pay-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.pay-amount {
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.pay-amount.is-missing {
+    color: var(--muted-text);
+    font-weight: 600;
+}
+
+.deposit-note {
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--muted-text);
+}
+
+/* What happens when the send button is tapped */
+.send-caption {
+    margin-top: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--muted-text);
+}
+
+.btn-whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    background: var(--whatsapp-green);
+    color: var(--dark-color);
+    border: 3px solid var(--dark-color);
+    border-radius: 18px;
+    padding: 16px;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px var(--dark-color);
+    text-decoration: none;
+    transition: all 0.15s ease-in-out;
+    margin-top: 18px;
+}
+
+.btn-whatsapp:active {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0px var(--dark-color);
+}
+
+.btn-whatsapp svg {
+    fill: currentColor;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+/* Modals */
+/* Native <dialog>: reset UA styles so it fills the viewport like the old overlay div */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: none;
+    color: inherit;
+    background: rgba(26, 26, 26, 0.78);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.modal-overlay[open] {
+    display: flex;
+}
+
+.modal-overlay::backdrop {
+    background: transparent;
+}
+
+.modal-box {
+    background: var(--white);
+    border: 4px solid var(--dark-color);
+    border-radius: 22px;
+    padding: 24px;
+    max-width: 540px;
+    width: 100%;
+    box-shadow: 8px 8px 0px var(--dark-color);
+    position: relative;
+}
+
+#lightbox-modal .modal-box {
+    max-width: 540px;
+    padding: 18px;
+}
+
+@media (max-width: 560px) {
+    #lightbox-modal {
+        padding: 10px;
+    }
+    #lightbox-modal .modal-box {
+        width: 95vw;
+        max-width: 95vw;
+        padding: 14px;
+    }
+    .lightbox-img {
+        max-height: 62vh;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 3px dashed var(--dark-color);
+}
+
+.modal-header h2 {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.close-modal {
+    background: var(--terracotta);
+    color: var(--white);
+    border: 2px solid var(--dark-color);
+    border-radius: 10px;
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.lightbox-img {
+    width: 100%;
+    max-height: 64vh;
+    object-fit: contain;
+    border-radius: 14px;
+    border: 3px solid var(--dark-color);
+    background: #FBF9F5;
+    padding: 8px;
+    display: block;
+}
+
+.chart-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.chart-tab {
+    flex: 1;
+    padding: 8px 6px;
+    font-weight: 800;
+    font-size: 13px;
+    border: 2px solid var(--dark-color);
+    border-radius: 10px;
+    background: var(--bg-color);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.chart-tab.active {
+    background: var(--forest-green);
+    color: var(--white);
+}
+
+.size-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 14px;
+}
+
+.size-table th, .size-table td {
+    border: 2px solid var(--dark-color);
+    padding: 10px 8px;
+}
+
+.size-table th {
+    background: var(--ochre);
+    font-weight: 800;
+}
+
+.size-table tr:nth-child(even) td {
+    background: var(--bg-color);
+}
+
+.chart-note {
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: var(--muted-text);
+    font-weight: 600;
+    text-align: center;
+}
+
+.info-modal-body {
+    max-height: 62vh;
+    overflow-y: auto;
+    padding-inline-end: 6px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #2B2B2B;
+}
+
+.info-modal-body h3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--forest-green);
+    margin-top: 12px;
+    margin-bottom: 4px;
+}
+
+.info-modal-body h3:first-child {
+    margin-top: 0;
+}
+
+.info-modal-body p {
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+footer {
+    margin-top: 32px;
+    padding-top: 22px;
+    border-top: 4px dashed var(--dark-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+}
+
+.footer-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--dark-color);
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 640px;
+}
+
+.social-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 14px;
+    border: 3px solid var(--dark-color);
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    color: var(--dark-color);
+    background: var(--bg-color);
+    box-shadow: 3px 3px 0px var(--dark-color);
+    transition: all 0.15s ease;
+    direction: ltr;
+    white-space: nowrap;
+}
+
+.social-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px var(--dark-color);
+}
+
+.social-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px var(--dark-color);
+}
+
+.social-btn svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.social-btn.ig:hover { background: #FCE7F3; }
+.social-btn.fb:hover { background: #DBEAFE; }
+.social-btn.tt:hover { background: #E0F2FE; }
+.social-btn.wa:hover { background: #DCFCE7; }
+
+@media (max-width: 560px) {
+    .social-links {
+        gap: 6px;
+    }
+    .social-btn {
+        padding: 8px 6px;
+        gap: 4px;
+        font-size: 11px;
+        border-width: 2.5px;
+        border-radius: 11px;
+        box-shadow: 2px 2px 0px var(--dark-color);
+    }
+    .social-btn svg {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+.footer-links-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-copy {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted-text);
+    direction: ltr;
+}
+
+.info-trigger {
+    background: var(--bg-color);
+    border: 2px solid var(--dark-color);
+    color: var(--dark-color);
+    font-size: 12.5px;
+    font-weight: 800;
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 5px 12px;
+    box-shadow: 2px 2px 0px var(--dark-color);
+    transition: all 0.15s ease;
+}
+
+.info-trigger:hover {
+    background: var(--ochre);
+}
+
+/* Required-field feedback when sending the order */
+.text-input.is-invalid,
+.select-input.is-invalid {
+    border-color: var(--missing-red);
+    box-shadow: 2px 2px 0px var(--missing-red);
+}
+
+.order-error {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--missing-red);
+}
+
+/* Arabic prices read "600 ج.م" right to left; English keeps "600 EGP" */
+[dir="rtl"] .btn-label .price-pill,
+[dir="rtl"] .summary-total .price-val {
+    direction: rtl;
+}
+
+/* "Required" tag next to field labels */
+.field-tag {
+    display: inline-block;
+    margin-inline-start: 6px;
+    padding: 0 8px;
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.7;
+    vertical-align: middle;
+    border: 2px solid var(--dark-color);
+    border-radius: 8px;
+    background: var(--ochre);
+}
+
+/* Phones: design cards large enough to compare, in a swipeable row */
+@media (max-width: 560px) {
+    .designs-grid {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 2px 2px 12px;
+        margin-inline: -2px;
+        scrollbar-width: none;
+    }
+    .designs-grid::-webkit-scrollbar {
+        display: none;
+    }
+    .designs-grid > div {
+        flex: 0 0 44%;
+        scroll-snap-align: start;
+    }
+    .design-card {
+        padding: 8px;
+        height: 100%;
+    }
+    .design-card .design-name {
+        font-size: 14px;
+        white-space: nowrap;
+    }
+    .design-card .design-sub {
+        font-size: 11.5px;
+    }
+    .btn-label {
+        min-width: 0;
+        font-size: 15px;
+        white-space: nowrap;
+    }
+}
+
+/* Phones: total and send button stay in reach while choosing */
+.mobile-order-bar {
+    display: none;
+}
+
+@media (max-width: 840px) {
+    body {
+        padding-bottom: 120px;
+    }
+    .mobile-order-bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        position: fixed;
+        inset-inline: 10px;
+        bottom: 10px;
+        z-index: 900;
+        padding: 10px 12px;
+        background: var(--white);
+        border: 3px solid var(--dark-color);
+        border-radius: 18px;
+        box-shadow: 4px 4px 0px var(--dark-color);
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .mobile-order-bar.is-hidden {
+        transform: translateY(140%);
+        opacity: 0;
+        pointer-events: none;
+    }
+    .mobile-order-total {
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+        line-height: 1.3;
+    }
+    .mobile-order-total .label {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--muted-text);
+    }
+    .mobile-order-total .price {
+        font-size: 18px;
+        font-weight: 800;
+    }
+    .mobile-order-send.btn-whatsapp {
+        margin-top: 0;
+        padding: 10px 12px;
+        font-size: 15px;
+        border-radius: 14px;
+        box-shadow: 2px 2px 0px var(--dark-color);
+    }
+}
+
+/* Phones: one-line announcement and a one-line send button */
+@media (max-width: 560px) {
+    .announcement-strip {
+        font-size: 12.5px;
+        padding: 8px 12px;
+    }
+    .summary-card .btn-whatsapp {
+        font-size: 16px;
+        white-space: nowrap;
+        padding: 14px 12px;
+    }
+}
+
+/* Very narrow phones: let long apparel names wrap instead of widening the page */
+.hero-section > * {
+    min-width: 0;
+}
+
+@media (max-width: 360px) {
+    .btn-label {
+        white-space: normal;
+    }
+}
+
+/* Visible keyboard focus on the send buttons */
+.btn-whatsapp:focus-visible {
+    outline: 3px solid var(--terracotta);
+    outline-offset: 3px;
+}
+
+/* ===== Round 2 ===== */
+
+/* Selected size uses the same green as every other selected choice */
+.btn-check-size:checked + .size-label {
+    background: var(--forest-green);
+}
+
+/* Larger, named colour swatches */
+.color-circle-btn {
+    width: 40px;
+    height: 40px;
+}
+
+.swatch-color-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 2px 10px;
+    border: 2px solid var(--dark-color);
+    border-radius: 10px;
+    background: var(--white);
+}
+
+@media (max-width: 560px) {
+    .color-circle-btn {
+        width: 44px;
+        height: 44px;
+    }
+    .swatch-circles {
+        gap: 14px;
+    }
+}
+
+/* Governorate dropdown: own chevron with breathing room, muted placeholder */
+.select-input {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%231A1A1A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 16px 10px;
+    background-position: right 16px center;
+    padding-right: 46px;
+}
+
+[dir="rtl"] .select-input {
+    background-position: left 16px center;
+    padding-right: 14px;
+    padding-left: 46px;
+}
+
+.select-input:invalid {
+    color: #7A7A7A;
+    font-weight: 600;
+}
+
+.select-input option {
+    color: var(--dark-color);
+    font-weight: 700;
+}
+
+/* Visible keyboard focus on fields (the old rule removed the outline entirely) */
+.text-input:focus-visible,
+.select-input:focus-visible {
+    outline: 3px solid var(--terracotta);
+    outline-offset: 2px;
+}
+
+/* No stray resize grip in the address box */
+textarea.text-input {
+    resize: none;
+    min-height: 92px;
+}
+
+/* Arabic copyright reads right to left */
+[dir="rtl"] .footer-copy {
+    direction: rtl;
+}
+
+/* Summary send button stays on one line in the narrow summary column */
+.summary-card .btn-whatsapp {
+    font-size: 16.5px;
+    white-space: nowrap;
+    padding: 15px 12px;
+}
+
+/* ===== Required picks, progress and motion ===== */
+
+/* A step's check badge pops in once it is complete */
+[data-step] .section-title::after {
+    content: '✓';
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    margin-inline-start: 8px;
+    border-radius: 50%;
+    border: 2px solid var(--dark-color);
+    background: var(--forest-green);
+    color: var(--white);
+    font-size: 12px;
+    line-height: 1;
+    vertical-align: middle;
+    transform: scale(0);
+    opacity: 0;
+    transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.2s ease;
+}
+
+[data-step].is-done .section-title::after {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* Missing picks after a send attempt: red title and outlines, and a short shake */
+[data-step].is-invalid .section-title {
+    color: var(--missing-red);
+}
+
+[data-step].is-invalid .btn-label,
+[data-step].is-invalid .design-card,
+[data-step].is-invalid .size-label,
+[data-step].is-invalid .color-circle-btn {
+    border-color: var(--missing-red);
+}
+
+[data-step].shake {
+    animation: shake 0.42s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: none; }
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(7px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+}
+
+/* A pick pops when it is chosen */
+.btn-check:checked + .btn-label,
+.btn-check:checked + .design-card {
+    animation: pick-pop 0.32s ease-out;
+}
+
+.btn-check-size:checked + .size-label {
+    animation: pick-pop-size 0.32s ease-out;
+}
+
+.color-circle-btn.active {
+    animation: swatch-pop 0.32s ease-out;
+}
+
+@keyframes pick-pop {
+    0% { transform: translate(2px, 2px) scale(1); }
+    45% { transform: translate(2px, 2px) scale(1.06); }
+    100% { transform: translate(2px, 2px) scale(1); }
+}
+
+@keyframes pick-pop-size {
+    0% { transform: translate(1px, 1px) scale(1); }
+    45% { transform: translate(1px, 1px) scale(1.18); }
+    100% { transform: translate(1px, 1px) scale(1); }
+}
+
+@keyframes swatch-pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1.14); }
+}
+
+/* The garment preview swaps in with a little twist */
+.garment-canvas-wrap.is-swapping img {
+    animation: swap-in 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.25);
+}
+
+@keyframes swap-in {
+    from { opacity: 0.15; transform: scale(0.9) rotate(-4deg); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Summary values flash when they change; totals bump */
+.summary-row .val.flash {
+    animation: flash 0.7s ease-out;
+    border-radius: 4px;
+}
+
+.price-val.flash,
+.mobile-order-total .price.flash {
+    animation: bump 0.35s ease-out;
+}
+
+@keyframes flash {
+    from { background: var(--ochre); }
+    to { background: transparent; }
+}
+
+@keyframes bump {
+    50% { transform: scale(1.12); }
+}
+
+/* Page sections rise in one after another */
+.hero-section > div > *,
+.summary-card {
+    animation: rise 0.5s ease-out both;
+}
+
+.hero-section > div > :nth-child(2) { animation-delay: 60ms; }
+.hero-section > div > :nth-child(3) { animation-delay: 120ms; }
+.hero-section > div > :nth-child(4) { animation-delay: 180ms; }
+.hero-section > div > :nth-child(5) { animation-delay: 240ms; }
+.hero-section > div > :nth-child(6) { animation-delay: 300ms; }
+.hero-section > div > :nth-child(n + 7) { animation-delay: 360ms; }
+.summary-card { animation-delay: 150ms; }
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Send button celebrates once the last step is done */
+.btn-whatsapp.celebrate {
+    animation: celebrate 0.7s ease-in-out;
+}
+
+@keyframes celebrate {
+    0%, 100% { transform: none; }
+    25% { transform: rotate(-3deg) scale(1.05); }
+    50% { transform: rotate(3deg) scale(1.05); }
+    75% { transform: rotate(-1.5deg) scale(1.02); }
+}
+
+/* Paw-print progress trail */
+.paw-trail {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin: -4px 0 16px;
+}
+
+.paw-trail-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--muted-text);
+}
+
+.paws {
+    display: flex;
+    gap: 4px;
+}
+
+.paw {
+    width: 22px;
+    height: 22px;
+    fill: #DDD5C5;
+    transform: rotate(calc(var(--i) * 7deg - 14deg));
+    transition: fill 0.25s ease;
+}
+
+.paw:nth-child(odd) {
+    translate: 0 3px;
+}
+
+.paw.on {
+    fill: var(--forest-green);
+    animation: paw-step 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.paw-trail.complete .paw {
+    fill: var(--terracotta);
+}
+
+@keyframes paw-step {
+    from { transform: rotate(calc(var(--i) * 7deg - 14deg)) scale(0.2); }
+    to { transform: rotate(calc(var(--i) * 7deg - 14deg)) scale(1); }
+}
+
+.paw-count {
+    margin-inline-start: auto;
+    font-size: 12.5px;
+    font-weight: 800;
+}
+
+.paw-trail.complete .paw-count {
+    color: var(--forest-green);
+}
+
+.paw-trail.compact {
+    margin: 0 0 2px;
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+
+.paw-trail.compact .paw {
+    width: 14px;
+    height: 14px;
+}
+
+.paw-trail.compact .paws {
+    gap: 2px;
+}
+
+.paw-trail.compact .paw-count {
+    margin: 0;
+    font-size: 10.5px;
+    white-space: nowrap;
+}
+
+/* Burst of paws when the order is complete */
+.paw-burst {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2000;
+}
+
+.paw-burst svg {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+}
+
+/* Respect people who turn motion off */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    /* The payment timeline stays as a plain, still list */
+    .pay-icon,
+    .pay-step::after,
+    .pay-flow-badge {
+        animation: none !important;
+    }
+}
+
+/* Phone bar: paws only (they turn orange when complete), button keeps one line */
+.paw-trail.compact .paw-count {
+    display: none;
+}
+
+@media (max-width: 840px) {
+    .mobile-order-total {
+        min-width: 0;
+    }
+    .mobile-order-send.btn-whatsapp {
+        flex: 1;
+        min-width: 0;
+        white-space: nowrap;
+    }
+}
+
+/* ===== Round 3 ===== */
+
+/* Desktop: a compact summary that fits a laptop screen while it sticks */
+@media (min-width: 841px) {
+    .summary-card {
+        padding: 18px 22px;
+    }
+    .summary-title {
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+    }
+    .summary-card .paw-trail {
+        margin: -2px 0 8px;
+    }
+    .summary-row {
+        margin-bottom: 5px;
+        font-size: 14px;
+        line-height: 1.45;
+    }
+    .summary-breakdown {
+        margin-top: 8px;
+        padding-top: 8px;
+    }
+    .summary-total {
+        margin-top: 6px;
+        padding-top: 8px;
+    }
+    .summary-total .price-val {
+        font-size: 18px;
+        padding: 2px 12px;
+    }
+    .pay-flow {
+        margin-top: 10px;
+        padding: 10px 12px 8px;
+    }
+    .pay-flow-head {
+        margin-bottom: 8px;
+    }
+    .pay-steps {
+        margin-bottom: 6px;
+    }
+    .pay-step {
+        padding-bottom: 7px;
+        font-size: 13.5px;
+    }
+    .pay-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+    }
+    .pay-step:not(:last-child)::before,
+    .pay-step:not(:last-child)::after {
+        inset-inline-start: 12.5px;
+        top: 29px;
+    }
+    .deposit-note {
+        font-size: 12.5px;
+        line-height: 1.4;
+    }
+    .summary-card .btn-whatsapp {
+        margin-top: 12px;
+        padding-block: 12px;
+    }
+    .summary-card .send-caption {
+        margin-top: 6px;
+        font-size: 12.5px;
+        line-height: 1.4;
+    }
+}
+
+/* Payment amounts appear only once they are known */
+.pay-amount.is-missing {
+    display: none;
+}
+
+/* The colour name appears only once a colour is picked */
+.swatch-color-name:empty {
+    display: none;
+}
+
+/* Latin names, numbers and addresses keep their own order inside Arabic rows */
+.summary-row .val {
+    unicode-bidi: isolate;
+}
+
+/* No lone word on the last line of a step */
+.steps li div,
+.headline p {
+    text-wrap: pretty;
+}
+
+/* Phones: all three design styles side by side */
+@media (max-width: 560px) {
+    .designs-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        overflow: visible;
+        padding: 0;
+        margin-inline: 0;
+    }
+    .designs-grid > div {
+        flex: none;
+    }
+    .design-card {
+        padding: 6px;
+    }
+    .design-card .design-name {
+        font-size: 12px;
+        white-space: normal;
+        line-height: 1.25;
+    }
+    .design-card .design-sub {
+        font-size: 10.5px;
+    }
+    .design-card .zoom-pill {
+        transform: scale(0.85);
+        transform-origin: top right;
+    }
+}
+
+/* Desktop summary: paws, title and count on one line; payment title and badge on one line */
+@media (min-width: 841px) {
+    .summary-card .paw-trail:not(.compact) {
+        flex-wrap: nowrap;
+        gap: 8px;
+    }
+    .summary-card .paw-trail:not(.compact) .paws {
+        gap: 2px;
+    }
+    .summary-card .paw-trail:not(.compact) .paw {
+        width: 16px;
+        height: 16px;
+    }
+    .summary-card .paw-trail-title,
+    .summary-card .paw-count {
+        white-space: nowrap;
+        font-size: 12px;
+    }
+    .pay-flow-head {
+        flex-wrap: nowrap;
+    }
+    .pay-flow-badge {
+        font-size: 11px;
+        padding: 1px 8px;
+        white-space: nowrap;
+    }
+}
+
+.pay-flow-title {
+    white-space: nowrap;
+}
+
+/* ===== Round 5 ===== */
+
+/* Colour swatches carry their names; the separate name pill is no longer needed */
+.swatch-color-name {
+    display: none !important;
+}
+.swatch-circles {
+    align-items: flex-start;
+    gap: 14px;
+}
+.swatch-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+.swatch-name {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--muted-text);
+    white-space: nowrap;
+}
+.swatch-item:has(.color-circle-btn.active) .swatch-name {
+    color: var(--dark-color);
+    font-weight: 800;
+}
+
+/* The custom-design link is secondary: outlined, not a second green button */
+.custom-card-cta {
+    background: transparent;
+    box-shadow: none;
+    border-width: 2px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Payment steps: flat line icons; the badge sits straight on the title line */
+.pay-icon {
+    color: var(--dark-color);
+}
+.pay-icon svg {
+    width: 16px;
+    height: 16px;
+}
+.pay-flow-badge {
+    transform: none;
+    animation: badge-pulse var(--pay-cycle) ease-in-out infinite;
+}
+@keyframes badge-pulse {
+    0%, 86%, 100% { transform: none; }
+    91% { transform: scale(1.06); }
+}
+
+/* An empty total reads as muted text, not as a button */
+.summary-total .price-val.is-missing {
+    background: transparent;
+    border-color: transparent;
+    color: var(--muted-text);
+    font-size: 16px;
+    padding-inline: 0;
+}
+
+/* Quieter "Required" tags */
+.field-tag {
+    background: transparent;
+    border: 1.5px solid var(--muted-text);
+    color: var(--muted-text);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Contact, exchange policy and terms right under the send button */
+.trust-line {
+    list-style: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 2px dashed var(--dark-color);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--muted-text);
+    text-align: center;
+}
+.trust-line a,
+.trust-terms {
+    font: inherit;
+    font-weight: 800;
+    color: var(--dark-color);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    unicode-bidi: isolate;
+}
+@media (min-width: 841px) {
+    .trust-line {
+        margin-top: 8px;
+        padding-top: 8px;
+        gap: 2px;
+        font-size: 12px;
+    }
+}
+
+.trust-line li {
+    text-wrap: balance;
+}
+.summary-row .val {
+    white-space: normal;
+}
+
+@media (min-width: 841px) {
+    .summary-row {
+        margin-bottom: 3px;
+    }
+    .pay-step {
+        padding-bottom: 5px;
+    }
+    .pay-flow-head {
+        margin-bottom: 6px;
+    }
+}
+
+/* ===== Round 6 ===== */
+
+/* Payment amounts sit right after their labels */
+.pay-text {
+    justify-content: flex-start;
+    gap: 2px 10px;
+}
+.pay-amount {
+    padding: 0 8px;
+    border: 2px solid var(--dark-color);
+    border-radius: 8px;
+    background: var(--ochre);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Hint under a field */
+.field-hint {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--muted-text);
+}
+
+/* Custom-design note now closes the form */
+.form-group + .custom-card {
+    margin-top: 4px;
+}
+
+/* Legible trust line and placeholders */
+.trust-line {
+    font-size: 13.5px;
+    color: var(--dark-color);
+}
+@media (min-width: 841px) {
+    .trust-line {
+        font-size: 12.5px;
+    }
+}
+.text-input::placeholder {
+    color: #6F6656;
+    opacity: 1;
+}
+
+/* Phone bar: clear step count and a larger total; hidden while a dialog is open */
+@media (max-width: 840px) {
+    .mobile-order-total .price {
+        font-size: 19px;
+    }
+    .mobile-order-bar .paw-trail.compact .paw-count {
+        display: inline;
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--dark-color);
+    }
+    body:has(dialog[open]) .mobile-order-bar {
+        display: none;
+    }
+}
+
+/* Round 6 fixes: keep the bar, total and phone number on one line */
+.mobile-order-bar .paw-trail.compact.complete .paw-count {
+    display: none;
+}
+.mobile-order-total {
+    min-width: 0;
+}
+.mobile-order-send.btn-whatsapp {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+}
+.summary-total .price-val,
+.trust-line a {
+    white-space: nowrap;
+}
+.trust-line li {
+    text-wrap: pretty;
+}
+
+@media (min-width: 841px) {
+    .summary-card {
+        padding-block: 14px;
+    }
+    .summary-title {
+        margin-bottom: 6px;
+    }
+    .trust-line {
+        gap: 0;
+        line-height: 1.4;
+    }
+    .summary-card .send-caption {
+        margin-top: 4px;
+    }
+}

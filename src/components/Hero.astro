@@ -1,0 +1,24 @@
+---
+import type { Dictionary } from '../i18n';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+---
+
+<div class="headline">
+  <h1 set:html={t.heroTitle} />
+  <p>{t.heroSub}</p>
+</div>
+
+<ol class="steps">
+  {
+    t.steps.map((step, i) => (
+      <li>
+        <span aria-hidden="true">{i + 1}</span> <div>{step}</div>
+      </li>
+    ))
+  }
+</ol>
