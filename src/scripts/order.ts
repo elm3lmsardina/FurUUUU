@@ -1,9 +1,9 @@
 // Client-side behaviour for the order page. All static text is already rendered
 // server-side in the right language; this script only reacts to user input.
 //
-// Nothing is preselected. Every pick (apparel, design, colour when a design has several, size,
-// governorate, address) is the visitor's own and is required before the order can go to WhatsApp.
-// The pet name stays optional.
+// Nothing is preselected. Every pick (apparel, pet name, design, colour when a design has several,
+// size, the visitor's name and mobile number, governorate, address) is the visitor's own and is
+// required before the order can go to WhatsApp.
 
 import type { ProductId } from '../data/site';
 import type { Dictionary, Lang } from '../i18n/types';
@@ -40,12 +40,27 @@ interface SavedState {
   design: string | null;
   colorIndexByDesign: Record<string, number | null>;
   size: string | null;
+  name: string;
+  phone: string;
   gov: string;
   address: string;
 }
 
 const STATE_KEY = 'furu-order-state';
 const DASH = '—';
+
+/**
+ * An Egyptian mobile number in its local form (01XXXXXXXXX), or null. Accepts Arabic-Indic
+ * digits, spaces and dashes, and the +20 / 0020 country prefix.
+ */
+function normalizePhone(raw: string): string | null {
+  const digits = raw
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .replace(/\D/g, '');
+  const local = digits.replace(/^(?:0020|20)(?=1\d{9}$)/, '0');
+  return /^01[0125]\d{8}$/.test(local) ? local : null;
+}
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const picked = (name: string) => document.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
@@ -67,6 +82,8 @@ export function initOrderPage(): void {
   const colorIndexByDesign: Record<string, number | null> = Object.fromEntries(cfg.designs.map((d) => [d.name, null]));
 
   const petInput = $<HTMLInputElement>('pet-name');
+  const nameInput = $<HTMLInputElement>('customer-name');
+  const phoneInput = $<HTMLInputElement>('customer-phone');
   const addressInput = $<HTMLTextAreaElement>('address-details');
   const govSelect = $<HTMLSelectElement>('gov-select');
 
@@ -92,13 +109,27 @@ export function initOrderPage(): void {
     message: () => string;
     /** Element to focus when this step is missing on send. */
     target: () => HTMLElement | null;
+    /** Text fields of this step to outline in red while it is missing. */
+    badFields?: () => HTMLElement[];
   }
 
   const group = (key: string) => document.querySelector<HTMLElement>(`[data-step="${key}"]`)!;
   const firstRadio = (name: string) => document.querySelector<HTMLInputElement>(`input[name="${name}"]:not(:disabled)`);
+  const textFields = [petInput, nameInput, phoneInput, govSelect, addressInput];
+
+  const nameMissing = () => !nameInput.value.trim();
+  const phoneBad = () => !normalizePhone(phoneInput.value);
+  const contactBadFields = () => [nameMissing() && nameInput, phoneBad() && phoneInput].filter(Boolean) as HTMLElement[];
 
   const steps: Step[] = [
     { key: 'product', done: () => !!getProduct(), message: () => text.validation.product, target: () => firstRadio('product_type') },
+    {
+      key: 'pet',
+      done: () => !!petInput.value.trim(),
+      message: () => text.validation.pet,
+      target: () => petInput,
+      badFields: () => [petInput],
+    },
     {
       key: 'design',
       done: () => {
@@ -109,8 +140,28 @@ export function initOrderPage(): void {
       target: () => (getDesign() ? document.querySelector<HTMLElement>('.color-circle-btn') : firstRadio('design_style')),
     },
     { key: 'size', done: () => !!getSize(), message: () => text.validation.size, target: () => firstRadio('size') },
-    { key: 'gov', done: () => !!getGovernorate(), message: () => text.validation.gov, target: () => govSelect },
-    { key: 'address', done: () => !!addressInput.value.trim(), message: () => text.validation.address, target: () => addressInput },
+    {
+      key: 'contact',
+      done: () => contactBadFields().length === 0,
+      message: () =>
+        [nameMissing() && text.validation.name, phoneBad() && text.validation.phone].filter(Boolean).join(' • '),
+      target: () => contactBadFields()[0] ?? null,
+      badFields: contactBadFields,
+    },
+    {
+      key: 'gov',
+      done: () => !!getGovernorate(),
+      message: () => text.validation.gov,
+      target: () => govSelect,
+      badFields: () => [govSelect],
+    },
+    {
+      key: 'address',
+      done: () => !!addressInput.value.trim(),
+      message: () => text.validation.address,
+      target: () => addressInput,
+      badFields: () => [addressInput],
+    },
   ];
 
   // ---- Rendering -----------------------------------------------------------
@@ -135,7 +186,14 @@ export function initOrderPage(): void {
         btn.setAttribute('aria-label', c.name);
         btn.setAttribute('aria-pressed', String(i === active));
         btn.dataset.colorIndex = String(i);
-        return btn;
+        const item = document.createElement('span');
+        item.className = `swatch-item${i === active ? ' active' : ''}`;
+        const name = document.createElement('span');
+        name.className = 'swatch-name';
+        name.setAttribute('aria-hidden', 'true');
+        name.textContent = c.name;
+        item.append(btn, name);
+        return item;
       }),
     );
   }
@@ -151,7 +209,7 @@ export function initOrderPage(): void {
 
     const parts = [product ? text.products[product] : null, design?.name ?? null].filter(Boolean);
     $('preview-item-badge').textContent = parts.length ? parts.join(' • ') : text.previewHint;
-    $('swatch-color-name').textContent = design && color ? color.name : DASH;
+    $('swatch-color-name').textContent = design && color ? color.name : '';
 
     const img = $<HTMLImageElement>('garment-preview-img');
     const mockup = shownColor.mockups[shownProduct];
@@ -198,11 +256,13 @@ export function initOrderPage(): void {
     const itemPrice = product ? cfg.prices[product] : null;
 
     setValue($('sum-product'), product ? text.products[product] : '');
-    setValue($('sum-pet'), petInput.value.trim(), s.missingPet);
+    setValue($('sum-pet'), petInput.value.trim());
     setValue($('sum-design'), design?.name ?? '');
     $('sum-color-row').style.display = design && !needsColorPick(design) ? 'none' : 'flex';
     setValue($('sum-color'), color?.name ?? '');
     setValue($('sum-size'), getSize() ?? '');
+    const phone = normalizePhone(phoneInput.value) ?? phoneInput.value.trim();
+    setValue($('sum-contact'), [nameInput.value.trim(), phone].filter(Boolean).join(' • '));
     setValue($('sum-gov'), gov?.name ?? '', s.missingGov);
     setValue($('sum-shipping'), gov ? money(gov.shipping) : '', s.missingShipping);
     setValue($('sum-address'), addressInput.value.trim(), s.missingAddress);
@@ -224,7 +284,8 @@ export function initOrderPage(): void {
           : `${money(itemPrice - deposit)} ${s.plusShipping}`,
     );
     $('bar-total-label').textContent = totalLabel;
-    setValue($('bar-total'), total);
+    const minPrice = Math.min(...Object.values(cfg.prices));
+    setValue($('bar-total'), total, `${s.startsFrom} ${money(minPrice)}`);
 
     updateProgress();
     sticky.refresh();
@@ -322,8 +383,9 @@ export function initOrderPage(): void {
       if (invalid && focus) replay(g, 'shake');
       g.classList.toggle('is-invalid', invalid);
     }
-    for (const field of [govSelect, addressInput]) {
-      const invalid = missing.some((s) => s.target() === field);
+    const badFields = new Set(missing.flatMap((s) => s.badFields?.() ?? []));
+    for (const field of textFields) {
+      const invalid = badFields.has(field);
       field.classList.toggle('is-invalid', invalid);
       field.setAttribute('aria-invalid', String(invalid));
     }
@@ -350,30 +412,32 @@ export function initOrderPage(): void {
     const product = getProduct()!;
     const design = getDesign()!;
     const gov = getGovernorate()!;
-    const petName = petInput.value.trim();
     const itemPrice = cfg.prices[product];
     const divider = '---------------------------';
 
-    const lines = [
+    return [
       w.greeting,
       '',
       w.intro,
       divider,
       `${w.item}: ${text.products[product]}`,
-      petName ? `${w.pet}: ${petName}` : null,
+      `${w.pet}: ${petInput.value.trim()}`,
       `${w.design}: ${design.name}`,
       `${w.color}: ${getColor(design)!.name}`,
       `${w.size}: ${getSize()}`,
+      divider,
+      `${w.name}: ${nameInput.value.trim()}`,
+      `${w.phone}: ${normalizePhone(phoneInput.value)}`,
       `${w.gov}: ${gov.name}`,
       `${w.address}: ${addressInput.value.trim()}`,
       divider,
       `${w.itemPrice}: ${money(itemPrice)}`,
       `${w.shipping}: ${money(gov.shipping)}`,
       `${w.total}: ${money(itemPrice + gov.shipping)}`,
+      `${w.deposit}: ${money(itemPrice / 2)}`,
       divider,
       w.photoLine,
-    ];
-    return lines.filter((l) => l !== null).join('\n');
+    ].join('\n');
   }
 
   function sendToWhatsApp() {
@@ -427,6 +491,8 @@ export function initOrderPage(): void {
       design: getDesign()?.name ?? null,
       colorIndexByDesign,
       size: getSize(),
+      name: nameInput.value,
+      phone: phoneInput.value,
       gov: govSelect.value,
       address: addressInput.value,
     };
@@ -457,6 +523,8 @@ export function initOrderPage(): void {
     syncSizes();
     pick('size', state.size);
     petInput.value = state.petName ?? '';
+    nameInput.value = state.name ?? '';
+    phoneInput.value = state.phone ?? '';
     addressInput.value = state.address ?? '';
     if (cfg.governorates.some((g) => g.id === state!.gov)) govSelect.value = state.gov;
     for (const d of cfg.designs) {
@@ -519,11 +587,14 @@ export function initOrderPage(): void {
   petInput.addEventListener('input', () => {
     renderPreview();
     updateSummary();
-  });
-  addressInput.addEventListener('input', () => {
-    updateSummary();
     revalidate();
   });
+  for (const field of [nameInput, phoneInput, addressInput]) {
+    field.addEventListener('input', () => {
+      updateSummary();
+      revalidate();
+    });
+  }
 
   document.addEventListener('click', (e) => {
     const el = (e.target as HTMLElement).closest<HTMLElement>(
@@ -564,10 +635,17 @@ export function initOrderPage(): void {
     }
   });
 
-  // ---- Phone order bar: hidden while the summary's own send button is on screen ----
+  // ---- Phone order bar: hidden while the intro steps or the summary's own send button are on screen,
+  // so it never covers the first choices ----
 
   const bar = $('mobile-order-bar');
-  new IntersectionObserver(([entry]) => bar.classList.toggle('is-hidden', entry.isIntersecting)).observe($('btn-whatsapp'));
+  const barHiders = [document.querySelector('.steps'), document.querySelector('.summary-card')].filter((el): el is HTMLElement => !!el);
+  const hiderVisible = new Map<Element, boolean>();
+  const barObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) hiderVisible.set(entry.target, entry.isIntersecting);
+    bar.classList.toggle('is-hidden', [...hiderVisible.values()].some(Boolean));
+  });
+  barHiders.forEach((el) => barObserver.observe(el));
 
   let initialised = false;
   restoreState();

@@ -1,6 +1,6 @@
 ---
-// Paw-print progress: one paw per required step (apparel, design + colour, size, governorate,
-// address). The order script fills paws as steps are completed.
+// Paw-print progress: one paw per required step (apparel, pet name, design + colour, size,
+// name + phone, governorate, address). The order script fills paws as steps are completed.
 import type { Dictionary } from '../i18n';
 
 interface Props {
@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { t, compact = false } = Astro.props;
-const PAW_STEPS = 5;
+const PAW_STEPS = 7;
 ---
 
 <div class:list={['paw-trail', { compact }]} data-paw-trail>
