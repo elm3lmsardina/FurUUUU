@@ -2164,3 +2164,22 @@ textarea.text-input {
         margin-top: 4px;
     }
 }
+
+@media (max-width: 900px) {
+  .hero-section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-section > .form-col {
+    display: contents;
+  }
+
+  .hero-section .summary-col {
+    order: 1;
+  }
+
+  .hero-section .custom-card {
+    order: 2;
+  }
+}
