@@ -20,6 +20,8 @@ import vintageHoodiePurple from '../assets/designs/90s-hoodie-purple.jpg';
 import mugshotArt from '../assets/designs/mugshot-art.jpg';
 import mugshotTshirt from '../assets/designs/mugshot-tshirt.jpg';
 import mugshotHoodie from '../assets/designs/mugshot-hoodie.jpg';
+import mugshotTshirtBlack from '../assets/designs/mugshot-tshirt-black.jpg';
+import mugshotHoodieBlack from '../assets/designs/mugshot-hoodie-black.jpg';
 
 export interface DesignColor {
   id: string;
@@ -89,6 +91,7 @@ export const DESIGNS: Design[] = [
     descEn: 'Clean, high-contrast pet portrait over horizontal height-chart lines with a name bar.',
     colors: [
       { id: 'white', hex: '#FFFFFF', nameAr: 'أبيض', nameEn: 'White', mockups: { tshirt: mugshotTshirt, hoodie: mugshotHoodie } },
+      { id: 'black', hex: '#1A1A1A', nameAr: 'أسود', nameEn: 'Black', mockups: { tshirt: mugshotTshirtBlack, hoodie: mugshotHoodieBlack } },
     ],
   },
 ];
