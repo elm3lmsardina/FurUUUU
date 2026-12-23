@@ -6,7 +6,7 @@ export const SITE = {
   whatsappNumber: '201132383587',
   social: {
     instagram: 'https://www.instagram.com/furu_pet',
-    facebook: '...', // keep your existing Facebook URL here
+    facebook: '...', 
     tiktok: 'https://www.tiktok.com/@furu4929',
   },
   },
