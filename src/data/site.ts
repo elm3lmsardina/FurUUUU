@@ -6,9 +6,9 @@ export const SITE = {
   whatsappNumber: '201132383587',
   social: {
     instagram: 'https://www.instagram.com/furu_pet',
-    facebook: 'https://www.facebook.com/your-existing-page'
+    facebook: '...',
     tiktok: 'https://www.tiktok.com/@furu4929',
-  },
+
   },
 } as const;
 
