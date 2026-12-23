@@ -2165,21 +2165,28 @@ textarea.text-input {
     }
 }
 
-@media (max-width: 900px) {
-  .hero-section {
-    display: flex;
-    flex-direction: column;
-  }
+@media (max-width: 840px) {
+    .hero-section {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
 
-  .hero-section > .form-col {
-    display: contents;
-  }
+    .hero-section > .form-col {
+        display: contents;
+    }
 
-  .hero-section .summary-col {
-    order: 1;
-  }
+    .hero-section .summary-col {
+        order: 1;
+    }
 
-  .hero-section .custom-card {
-    order: 2;
-  }
+    .hero-section .custom-card {
+        order: 2;
+        margin-top: 16px;
+    }
+
+    .color-swatches-bar .swatch-circles {
+        flex-basis: 100%;
+        justify-content: center;
+    }
 }
