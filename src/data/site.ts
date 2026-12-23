@@ -3,11 +3,12 @@
 export const SITE = {
   name: 'FurU',
   foundingYear: 2026,
-  whatsappNumber: '201227229946',
+  whatsappNumber: '201132383587',
   social: {
-    instagram: 'https://instagram.com/furu.eg',
-    facebook: 'https://facebook.com/furu.eg',
-    tiktok: 'https://tiktok.com/@furu.eg',
+    instagram: 'https://www.instagram.com/furu_pet',
+    facebook: '...', // keep your existing Facebook URL here
+    tiktok: 'https://www.tiktok.com/@furu4929',
+  },
   },
 } as const;
 
