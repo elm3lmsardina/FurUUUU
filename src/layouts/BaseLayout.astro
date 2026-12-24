@@ -109,6 +109,12 @@ const jsonLd = {
 <!doctype html>
 <html lang={t.lang} dir={t.dir}>
   <head>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NV4FKNKB"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{t.meta.title}</title>
