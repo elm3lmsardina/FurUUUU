@@ -254,6 +254,7 @@ export function initOrderPage(): void {
     const color = design ? getColor(design) : null;
     const gov = getGovernorate();
     const itemPrice = product ? cfg.prices[product] : null;
+    const allFreeShipping = cfg.governorates.every((g) => g.shipping === 0);
 
     setValue($('sum-product'), product ? text.products[product] : '');
     setValue($('sum-pet'), petInput.value.trim());
@@ -264,7 +265,11 @@ export function initOrderPage(): void {
     const phone = normalizePhone(phoneInput.value) ?? phoneInput.value.trim();
     setValue($('sum-contact'), [nameInput.value.trim(), phone].filter(Boolean).join(' • '));
     setValue($('sum-gov'), gov?.name ?? '', s.missingGov);
-    setValue($('sum-shipping'), gov ? money(gov.shipping) : '', s.missingShipping);
+    setValue(
+      $('sum-shipping'),
+      gov ? (gov.shipping === 0 ? s.missingShipping : money(gov.shipping)) : '',
+      s.missingShipping,
+    );
     setValue($('sum-address'), addressInput.value.trim(), s.missingAddress);
 
     // Until a governorate is chosen the total excludes shipping, and its label says so.
@@ -279,8 +284,8 @@ export function initOrderPage(): void {
       $('sum-on-delivery'),
       deposit == null || itemPrice == null
         ? ''
-        : gov
-          ? money(itemPrice - deposit + gov.shipping)
+        : gov || allFreeShipping
+          ? money(itemPrice - deposit + (gov?.shipping ?? 0))
           : `${money(itemPrice - deposit)} ${s.plusShipping}`,
     );
     $('bar-total-label').textContent = totalLabel;
@@ -432,7 +437,7 @@ export function initOrderPage(): void {
       `${w.address}: ${addressInput.value.trim()}`,
       divider,
       `${w.itemPrice}: ${money(itemPrice)}`,
-      `${w.shipping}: ${money(gov.shipping)}`,
+      `${w.shipping}: ${gov.shipping === 0 ? text.summary.missingShipping : money(gov.shipping)}`,
       `${w.total}: ${money(itemPrice + gov.shipping)}`,
       `${w.deposit}: ${money(itemPrice / 2)}`,
       divider,
