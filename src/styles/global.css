@@ -1908,11 +1908,11 @@ textarea.text-input {
     }
 }
 
-/* Desktop summary: paws, title and count on one line; payment title and badge on one line */
+/* Desktop summary: allow "Ready! Tap send" to wrap cleanly onto the next line */
 @media (min-width: 841px) {
     .summary-card .paw-trail:not(.compact) {
-        flex-wrap: nowrap;
-        gap: 8px;
+        flex-wrap: wrap;
+        gap: 4px 8px;
     }
     .summary-card .paw-trail:not(.compact) .paws {
         gap: 2px;
